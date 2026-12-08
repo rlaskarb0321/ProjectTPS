@@ -4,22 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="04fb1d56-c209-45d5-996e-58c5467cfd23" name="변경" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.ProjectTPS/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ProjectTPS/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Feature Test Scene.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Feature Test Scene/Test Scene.unity" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Feature Test Scene/Test Scene.unity.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Player.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Player/Model.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Player/Model/Blue Bot.fbx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Player/Model/Blue Bot.fbx.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Player/Model/Red Bot.fbx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Player/Model/Red Bot.fbx.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Player/Script.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Static Instance.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Static Instance/Script.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
-    </list>
+    <list default="true" id="04fb1d56-c209-45d5-996e-58c5467cfd23" name="변경" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -102,7 +87,7 @@
       <option name="presentableId" value="Default" />
       <updated>1796706394908</updated>
       <workItem from="1796706398386" duration="1783000" />
-      <workItem from="1796728799012" duration="1341000" />
+      <workItem from="1796728799012" duration="1586000" />
     </task>
     <servers />
   </component>
