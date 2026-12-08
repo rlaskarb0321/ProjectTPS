@@ -4,7 +4,10 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Project/Core/Scene/Bootstrap Scene.unity
+    guid: d685144d327075047bfa0ca937dd2a6b
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: d21f159e1b4456440aac37ddac7bf06e, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 289c1b55c9541489481df5cc06664110, type: 3}

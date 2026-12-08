@@ -8,6 +8,6 @@ namespace ProjectTPS.TestPlayerCharacter
         menuName = "ProjectTPS/Test/Player Character Address")]
     public class TestPlayerCharacterAddress : AddressableRef
     {
-        public string[] playerPrefabAddresses;
+        
     }
 }

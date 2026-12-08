@@ -4,7 +4,26 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="04fb1d56-c209-45d5-996e-58c5467cfd23" name="변경" comment="" />
+    <list default="true" id="04fb1d56-c209-45d5-996e-58c5467cfd23" name="변경" comment="">
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetGroupSortSettings.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetGroupSortSettings.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Scene/Bootstrap Scene.unity" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Scene/Bootstrap Scene.unity.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Script/BootstrapComponent.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Script/BootstrapComponent.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Script/BootstrapLoader.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Script/BootstrapLoader.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Test Scene/Script/BootstrapSceneLoader.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Test Scene/Script/BootstrapSceneLoader.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.ProjectTPS/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ProjectTPS/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Bootstrap.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Core/Scene.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Script/AddressableLoader.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Core/Script/AddressableLoader.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Script/AddressableRef.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Core/Script/AddressableRef.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Scene/Test_Player Character.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Test Scene/Scene/Test_Player Character.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Script/Data/TestPlayerCharacterAddress.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Test Scene/Script/Data/TestPlayerCharacterAddress.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -14,6 +33,7 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Assets/Project/Core/Script/BootstrapLoader.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Project/Test Scene/Script/Data/TestPlayerCharacterAddress.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="ProjectColorInfo">{
@@ -87,7 +107,7 @@
       <option name="presentableId" value="Default" />
       <updated>1796706394908</updated>
       <workItem from="1796706398386" duration="1783000" />
-      <workItem from="1796728799012" duration="1586000" />
+      <workItem from="1796728799012" duration="5324000" />
     </task>
     <servers />
   </component>
