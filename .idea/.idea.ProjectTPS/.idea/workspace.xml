@@ -5,23 +5,68 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="04fb1d56-c209-45d5-996e-58c5467cfd23" name="변경" comment="">
-      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetGroupSortSettings.asset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetGroupSortSettings.asset.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Scene/Bootstrap Scene.unity" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Scene/Bootstrap Scene.unity.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Script/BootstrapComponent.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Script/BootstrapComponent.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Script/BootstrapLoader.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Script/BootstrapLoader.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Test Scene/Script/BootstrapSceneLoader.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Test Scene/Script/BootstrapSceneLoader.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Modules.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/Modules_BundledAssetGroupSchema.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/Modules_BundledAssetGroupSchema.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/Modules_ContentUpdateGroupSchema.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/Modules_ContentUpdateGroupSchema.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene/Editor/BootstrapPlayModeStartScene.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene/Editor/BootstrapPlayModeStartScene.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene/Script/BootstrapFlow.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene/Script/BootstrapFlow.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Module.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Module/Enemy Module.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Module/Map Module.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Module/Player Character Module.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Script/Editor.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Script/Editor/QuickTestSceneViewBanner.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Script/Editor/QuickTestSceneViewBanner.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Script/Editor/QuickTestWindow.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Script/Editor/QuickTestWindow.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Script/QuickTestGameViewBanner.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Script/QuickTestGameViewBanner.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Script/QuickTestModuleSelector.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Script/QuickTestModuleSelector.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Script/QuickTestSelectionMemory.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Script/QuickTestSelectionMemory.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/02. Core/Script/QuickTest.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/02. Core/Script/QuickTest/QuickTestSettings.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/02. Core/Script/QuickTest/QuickTestSettings.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ProjectTPS/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ProjectTPS/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetGroupSortSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetGroupSortSettings.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Bootstrap.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Core/Scene.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Script/AddressableLoader.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Core/Script/AddressableLoader.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Script/AddressableRef.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Core/Script/AddressableRef.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Scene/Test_Player Character.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Test Scene/Scene/Test_Player Character.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Script/Data/TestPlayerCharacterAddress.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Test Scene/Script/Data/TestPlayerCharacterAddress.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/02. Core.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Scene.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Scene/Bootstrap Scene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene/Scenes/Bootstrap Scene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Scene/Bootstrap Scene.unity.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene/Scenes/Bootstrap Scene.unity.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Script.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/02. Core/Script.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Script/AddressableLoader.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Script/AddressableLoader.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Script/AddressableRef.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Script/AddressableRef.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Script/BootstrapComponent.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Script/BootstrapComponent.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Script/BootstrapLoader.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Script/BootstrapLoader.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Global Instance.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene/Editor.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Global Instance/Scene.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene/Scenes.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Global Instance/Scene/Global Scene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Module/Player Character Module/00. Blue Bot.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Global Instance/Scene/Global Scene.unity.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Module/Map Module/00. Default Map.unity.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Global Instance/Script.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Script.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Scene.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Scene/Test_Player Character.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Module/Map Module/00. Default Map.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Scene/Test_Player Character.unity.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/01. For Test/Module/Player Character Module/00. Blue Bot.unity.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Script.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene/Script.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Script/BootstrapSceneLoader.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Script/BootstrapSceneLoader.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Script/Data.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Script/Data/TestPlayerCharacterAddress.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Script/Data/TestPlayerCharacterAddress.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Scriptable Object.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Scriptable Object/Test Player Character Address.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Test Scene/Scriptable Object/Test Player Character Address.asset.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Modules.asset.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -108,6 +153,7 @@
       <updated>1796706394908</updated>
       <workItem from="1796706398386" duration="1783000" />
       <workItem from="1796728799012" duration="5324000" />
+      <workItem from="1796791767021" duration="2449000" />
     </task>
     <servers />
   </component>
