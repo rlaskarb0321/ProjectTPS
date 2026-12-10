@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: d68d79751c8da8f4085bb74da7378a34
   m_currentHash:
     serializedVersion: 2
-    Hash: 00000000000000000000000000000000
+    Hash: fd7229a65152d1b50d2d9024802c29f4
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -60,8 +60,9 @@ MonoBehaviour:
   m_BuildAddressablesWithPlayerBuild: 0
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
+  - {fileID: 11400000, guid: c31206a8b7b7d554fa8e2c6b2a9b0382, type: 2}
+  - {fileID: 11400000, guid: c46b01a2831a88947970d08e95c4ef6c, type: 2}
   - {fileID: 11400000, guid: 082123c22c9a38e49b49ed6dabab0a38, type: 2}
-  - {fileID: 11400000, guid: 100a16b0faada894483bf099986924ee, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles
@@ -101,6 +102,7 @@ MonoBehaviour:
   m_LabelTable:
     m_LabelNames:
     - default
+    - FusionScenes
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: d1aa845ca973f2c45b4decbf1fcf59a1, type: 2}
