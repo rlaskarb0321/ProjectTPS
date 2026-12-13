@@ -1,7 +1,6 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using ProjectTPS.Core;
-using ProjectTPS.Loading;
 using UnityEngine;
 
 namespace ProjectTPS.Hub
@@ -11,11 +10,6 @@ namespace ProjectTPS.Hub
         [SerializeField] private HubWorldInitializerBase[] initializers;
         
         public string WorldModeName { get => "Hub World"; }
-
-        private void Awake()
-        {
-            Global.Get<LoadingManager>().RegisterWorld(this);
-        }
 
         public async UniTask<bool> InitializeAsync(CancellationToken ct)
         {

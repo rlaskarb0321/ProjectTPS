@@ -5,10 +5,6 @@ namespace ProjectTPS.Bootstrap
 {
     public class BootstrapFlowManager : MonoBehaviour
     {
-        [Tooltip("각 단계에 전달할 Bootstrap 데이터")]
-        [SerializeField] private BootstrapAddressableData addressableData;
-
-        [Tooltip("순서대로 실행할 단계.")]
         [SerializeField] private BootstrapFlow[] flows;
 
         private async UniTaskVoid Start()
@@ -22,7 +18,7 @@ namespace ProjectTPS.Bootstrap
                     return;
                 }
 
-                bool succeeded = await flow.RunAsync(destroyCancellationToken, addressableData);
+                bool succeeded = await flow.RunAsync(destroyCancellationToken);
                 if (succeeded == false)
                 {
                     Debug.LogError($"[BootstrapFlowManager] {flow.GetType().Name} 단계가 실패해 흐름을 중단합니다.", flow);

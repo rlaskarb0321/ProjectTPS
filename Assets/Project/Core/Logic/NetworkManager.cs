@@ -10,7 +10,7 @@ namespace ProjectTPS.Core
     {
         public NetworkRunner Runner { get; private set; }
 
-        public override async UniTask<bool> RunAsync(CancellationToken ct, BootstrapAddressableData data = null)
+        public override async UniTask<bool> RunAsync(CancellationToken ct)
         {
             if (Runner != null)
             {

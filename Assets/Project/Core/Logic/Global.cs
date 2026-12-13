@@ -9,7 +9,10 @@ namespace ProjectTPS.Core
     {
         private static readonly Dictionary<Type, IGlobalInstance> instances = new();
 
+        // 숏컷 Properties
         public static NetworkRunner Runner => Get<NetworkManager>().Runner;
+        public static SceneCatalog SceneCatalog => Get<SceneCatalogHolder>().Catalog;
+        public static string LoadingSceneAddress => SceneCatalog.GetLoadingSceneAddress();
 
         public static void Register<T>(T instance) where T : class, IGlobalInstance
         {

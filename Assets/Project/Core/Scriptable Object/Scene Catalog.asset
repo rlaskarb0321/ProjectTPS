@@ -9,8 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b4d0f7e7b57c7f488bf2bf47da8c10b, type: 3}
-  m_Name: Bootstrap Addressable Data
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Bootstrap.BootstrapAddressableData
+  m_Script: {fileID: 11500000, guid: abc013440e0f7094dabcdcef1a1d6490, type: 3}
+  m_Name: Scene Catalog
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Core.SceneCatalog
   loadingSceneAddress: Assets/Project/Loading/Scenes/Loading Scene.unity
-  hubSceneAddress: Assets/Project/Hub/Scenes/Hub Scene.unity
+  worlds:
+  - worldType: 0
+    worldModeAddress: Assets/Project/Hub/Prefab/Hub World Manager.prefab
+    worldSceneAddress: Assets/Project/Hub/Scenes/Hub Scene.unity

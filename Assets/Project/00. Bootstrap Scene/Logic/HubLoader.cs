@@ -8,15 +8,15 @@ namespace ProjectTPS.Bootstrap
 {
     public class HubLoader : BootstrapFlow
     {
-        public override UniTask<bool> RunAsync(CancellationToken ct, BootstrapAddressableData data = null)
+        public override UniTask<bool> RunAsync(CancellationToken ct)
         {
-            if (data == null)
+            if (Global.SceneCatalog.TryGetWorld(EWorldType.Hub, out WorldEntry hub) == false)
             {
-                Debug.LogError("[HubLoader] Bootstrap Addressable Data를 전달받지 못했습니다. BootstrapFlowManager에 지정됐는지 확인하세요.", this);
+                Debug.LogError("[HubLoader] Scene Catalog에 Hub World가 없습니다.", this);
                 return UniTask.FromResult(false);
             }
 
-            return Global.Get<LoadingManager>().ChangeWorldAsync(data.HubSceneAddress, ct);
+            return Global.Get<LoadingManager>().ChangeWorldAsync(hub, ct);
         }
     }
 }

@@ -10,19 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
-  m_Name: Hub
+  m_Name: Loading Scene
   m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
-  m_GroupName: Hub
-  m_GUID: a7b57322986e93649ac0e1d56d41fb13
+  m_GroupName: Loading Scene
+  m_GUID: 03c78f9fdc93e7b40b283f2180b5ff86
   m_SerializeEntries:
-  - m_GUID: 2f0b7910deab45049876517742c810d1
-    m_Address: Assets/Project/Hub/Scenes/Hub Scene.unity
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - FusionScenes
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 76a45cf7875ddba439fb167697cd20a9
-    m_Address: Assets/Project/Hub/Prefab/Hub Dummy.prefab
+  - m_GUID: ca7d33afa2ea40649a368827555d62c5
+    m_Address: Assets/Project/Loading/Scenes/Loading Scene.unity
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -30,5 +24,5 @@ MonoBehaviour:
   m_Settings: {fileID: 11400000, guid: 6db6d27bc1e22c242bc7da9b2138ba3a, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: 705646c534b889c409f9be85572239fb, type: 2}
-    - {fileID: 11400000, guid: ba53a0786aa49324ea1b805911c56de7, type: 2}
+    - {fileID: 11400000, guid: d18c0df2f6ed77d44a86a5a19a8fac5a, type: 2}
+    - {fileID: 11400000, guid: 352b1fd29fafc6e4693b377f654a55b9, type: 2}

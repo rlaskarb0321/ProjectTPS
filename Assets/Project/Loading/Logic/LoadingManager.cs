@@ -1,45 +1,30 @@
+using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Fusion;
 using ProjectTPS.Core;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
 
 namespace ProjectTPS.Loading
 {
     public class LoadingManager : MonoBehaviour, IGlobalInstance
     {
-        [Tooltip("현재 World 이름")]
-        [SerializeField] private string currentWorld;
-
-        [Tooltip("전환 중인 목표 World 주소")]
-        [SerializeField] private string nextWorld;
-
         [Tooltip("World 전환 시 화면을 가리는 패널")]
         [SerializeField] private LoadingPanel loadingPanel;
 
-        private IWorldMode pendingWorld;
         private SceneRef currentWorldSceneRef = SceneRef.None;
+        private GameObject currentWorldObject;
 
         public IWorldMode CurrentWorld { get; private set; }
         public bool IsChanging { get; private set; }
 
-        public void RegisterWorld(IWorldMode world)
-        {
-            if (pendingWorld != null)
-            {
-                Debug.LogError($"[LoadingManager] 이미 등록 대기 중인 World가 있습니다: {pendingWorld.WorldModeName}. {world.WorldModeName} 등록을 무시합니다.", this);
-                return;
-            }
-
-            pendingWorld = world;
-        }
-
-        public async UniTask<bool> ChangeWorldAsync(string worldAddress, CancellationToken ct)
+        public async UniTask<bool> ChangeWorldAsync(WorldEntry target, CancellationToken ct)
         {
             if (IsChanging)
             {
-                Debug.LogError($"[LoadingManager] 이미 World 전환 중입니다. 요청 무시: {worldAddress}", this);
+                Debug.LogError($"[LoadingManager] 이미 World 전환 중입니다. 요청 무시: {target.worldType}", this);
                 return false;
             }
 
@@ -51,44 +36,40 @@ namespace ProjectTPS.Loading
             }
 
             IsChanging = true;
-            nextWorld = worldAddress;
             try
             {
                 await FadeOutAsync(ct);
 
                 // 1. 이전 World 정리
                 if (CurrentWorld != null)
-                {
                     await CurrentWorld.ExitAsync(ct);
+
+                ReleaseCurrentWorldObject();
+
+                if (currentWorldSceneRef != SceneRef.None)
                     await runner.UnloadScene(currentWorldSceneRef);
 
-                    CurrentWorld = null;
-                    currentWorldSceneRef = SceneRef.None;
-                    currentWorld = string.Empty;
-                }
+                CurrentWorld = null;
+                currentWorldSceneRef = SceneRef.None;
 
-                // 2. 목표 World 로드
-                SceneRef sceneRef = await Global.Get<NetworkManager>().GetSceneRefAsync(worldAddress);
+                // 2. 목표 World의 맵 씬 로드
+                SceneRef sceneRef = await Global.Get<NetworkManager>().GetSceneRefAsync(target.worldSceneAddress);
                 if (sceneRef == SceneRef.None)
                 {
-                    Debug.LogError($"[LoadingManager] World 씬을 찾을 수 없습니다: {worldAddress} ('FusionScenes' 라벨 확인)", this);
+                    Debug.LogError($"[LoadingManager] World 씬을 찾을 수 없습니다: {target.worldSceneAddress} ('FusionScenes' 라벨 확인)", this);
                     return false;
                 }
 
                 ct.ThrowIfCancellationRequested();
-                pendingWorld = null;
                 await runner.LoadScene(sceneRef, LoadSceneMode.Additive, setActiveOnLoad: true);
+                currentWorldSceneRef = sceneRef;
 
-                // 3. 등록된 World 받기
-                IWorldMode world = pendingWorld;
-                pendingWorld = null;
+                // 3. World Mode 프리팹 생성 → World 받기 (활성 씬인 맵 씬 안에 생성된다)
+                IWorldMode world = await CreateWorldAsync(target);
                 if (world == null)
-                {
-                    Debug.LogError($"[LoadingManager] World 씬에 IWorldMode가 없습니다 (Awake에서 RegisterWorld 확인): {worldAddress}", this);
                     return false;
-                }
 
-                // 4. World 초기화.
+                // 4. World 초기화
                 if (await world.InitializeAsync(ct) == false)
                 {
                     Debug.LogError($"[LoadingManager] {world.WorldModeName} 초기화 실패", this);
@@ -96,8 +77,6 @@ namespace ProjectTPS.Loading
                 }
 
                 CurrentWorld = world;
-                currentWorldSceneRef = sceneRef;
-                currentWorld = world.WorldModeName;
 
                 await FadeInAsync(ct);
                 return true;
@@ -105,8 +84,45 @@ namespace ProjectTPS.Loading
             finally
             {
                 IsChanging = false;
-                nextWorld = string.Empty;
             }
+        }
+
+        private async UniTask<IWorldMode> CreateWorldAsync(WorldEntry target)
+        {
+            GameObject worldObject;
+            try
+            {
+                worldObject = await Addressables.InstantiateAsync(target.worldModeAddress).Task;
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[LoadingManager] World Mode 프리팹 생성 실패: {target.worldModeAddress} ({e.Message})", this);
+                return null;
+            }
+
+            if (worldObject == null)
+            {
+                Debug.LogError($"[LoadingManager] World Mode 프리팹 생성 실패: {target.worldModeAddress} (Addressable 등록과 주소 확인)", this);
+                return null;
+            }
+
+            if (worldObject.TryGetComponent(out IWorldMode world) == false)
+            {
+                Debug.LogError($"[LoadingManager] World Mode 프리팹에 IWorldMode가 없습니다: {target.worldModeAddress}", this);
+                Addressables.ReleaseInstance(worldObject);
+                return null;
+            }
+
+            currentWorldObject = worldObject;
+            return world;
+        }
+
+        private void ReleaseCurrentWorldObject()
+        {
+            if (currentWorldObject != null)
+                Addressables.ReleaseInstance(currentWorldObject);
+
+            currentWorldObject = null;
         }
 
         private UniTask FadeOutAsync(CancellationToken ct)
