@@ -10,9 +10,9 @@ namespace ProjectTPS.Bootstrap
     {
         public override UniTask<bool> RunAsync(CancellationToken ct)
         {
-            if (Global.SceneCatalog.TryGetWorld(EWorldType.Hub, out WorldEntry hub) == false)
+            if (Global.Catalog.TryGetWorld(EWorldType.Hub, out WorldEntry hub) == false)
             {
-                Debug.LogError("[HubLoader] Scene Catalog에 Hub World가 없습니다.", this);
+                Debug.LogError("[HubLoader] Global Catalog에 Hub World가 없습니다.", this);
                 return UniTask.FromResult(false);
             }
 

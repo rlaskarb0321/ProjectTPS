@@ -5,30 +5,39 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="04fb1d56-c209-45d5-996e-58c5467cfd23" name="변경" comment="">
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Hub/Data/HubWorldCatalog.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Hub/Data/HubWorldCatalog.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Hub/Logic/CinemachineInitializer.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Hub/Logic/CinemachineInitializer.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Hub/Logic/PlayerInitializer.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Hub/Logic/PlayerInitializer.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Hub/Scriptable Object/Hub World Catalog.asset" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Hub/Scriptable Object/Hub World Catalog.asset.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Hub/Timeline.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Hub/Timeline/From Boot.playable" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Hub/Timeline/From Boot.playable.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ProjectSettings/TimelineSettings.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Global Catalog.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Global Catalog.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/Global Catalog_BundledAssetGroupSchema.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/Global Catalog_BundledAssetGroupSchema.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/Global Catalog_ContentUpdateGroupSchema.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/Global Catalog_ContentUpdateGroupSchema.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Data/CharacterCatalog.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Data/CharacterCatalog.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Data/PlayerData.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Data/PlayerData.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Logic/PlayerDataManager.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Logic/PlayerDataManager.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Scriptable Object/Character Catalog.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Scriptable Object/Character Catalog.asset.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ProjectTPS/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ProjectTPS/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Hub Scene.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Hub Scene.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Scene Catalog.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Scene Catalog.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Data/SceneCatalog.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Core/Data/SceneCatalog.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Logic/IWorldMode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Core/Logic/IWorldMode.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Scriptable Object/Scene Catalog.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Core/Scriptable Object/Scene Catalog.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Hub/Logic/HubWorldInitializerBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Hub/Logic/HubWorldInitializerBase.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Hub/Logic/HubWorldManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Hub/Logic/HubWorldManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Hub/Prefab/Hub World Manager.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Hub/Prefab/Hub World Manager.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Loading/Logic/LoadingManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Loading/Logic/LoadingManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Packages/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Packages/packages-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/packages-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetGroupSortSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetGroupSortSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/AddressableAssetsData/AddressableAssetSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Scene Catalog.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Scene Catalog.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/Scene Catalog_BundledAssetGroupSchema.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/Scene Catalog_BundledAssetGroupSchema.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/Scene Catalog_ContentUpdateGroupSchema.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/AddressableAssetsData/AssetGroups/Schemas/Scene Catalog_ContentUpdateGroupSchema.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene/Logic/BootstrapFlow.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene/Logic/BootstrapFlow.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene/Logic/HubLoader.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene/Logic/HubLoader.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene/Scenes/Bootstrap Scene.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/00. Bootstrap Scene/Scenes/Bootstrap Scene.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Data/SceneCatalog.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Data/SceneCatalog.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Logic/Global.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Core/Logic/Global.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Logic/SceneCatalogHolder.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Logic/SceneCatalogHolder.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Scriptable Object/Scene Catalog.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Scriptable Object/Scene Catalog.asset.meta" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -128,7 +137,7 @@
       <workItem from="1796791767021" duration="2892000" />
       <workItem from="1796883957831" duration="8811000" />
       <workItem from="1797144538762" duration="8279000" />
-      <workItem from="1797400876628" duration="3792000" />
+      <workItem from="1797400876628" duration="7014000" />
     </task>
     <servers />
   </component>

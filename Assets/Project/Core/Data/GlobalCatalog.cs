@@ -4,20 +4,18 @@ using UnityEngine;
 namespace ProjectTPS.Core
 {
     [CreateAssetMenu(
-        fileName = "Scene Catalog",
-        menuName = "ProjectTPS/Data/Scene Catalog")]
-    public class SceneCatalog : AddressableData
+        fileName = "Global Catalog",
+        menuName = "ProjectTPS/Data/Global Catalog")]
+    public class GlobalCatalog : AddressableData
     {
         [Header("상주 씬")]
         [SerializeField] private string loadingSceneAddress;
 
+        [Header("데이터 Catalog")]
+        [SerializeField] private string characterCatalogAddress;
+
         [Header("World")]
         [SerializeField] private WorldEntry[] worlds;
-
-        public string GetLoadingSceneAddress()
-        {
-            return loadingSceneAddress;
-        }
 
         public bool TryGetWorld(EWorldType worldType, out WorldEntry entry)
         {
@@ -32,6 +30,16 @@ namespace ProjectTPS.Core
 
             entry = default;
             return false;
+        }
+
+        public string GetLoadingSceneAddress()
+        {
+            return loadingSceneAddress;
+        }
+
+        public string GetCharacterCatalogAddress()
+        {
+            return characterCatalogAddress;
         }
     }
 

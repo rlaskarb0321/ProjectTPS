@@ -10,23 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
-  m_Name: Scene Catalog
+  m_Name: Global Catalog
   m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
-  m_GroupName: Scene Catalog
-  m_GUID: f3e81db4f53aab749a3674c04e82a7cc
+  m_GroupName: Global Catalog
+  m_GUID: 16c610fe3de948d4dacc199fca9bcb7d
   m_SerializeEntries:
-  - m_GUID: 0901bb5ca4cec274ca7c9414b02dae83
-    m_Address: Assets/Project/Hub/Prefab/Hub World Manager.prefab
+  - m_GUID: 0d34e0fd186c19240a72c29d22563679
+    m_Address: Assets/Project/Core/Scriptable Object/Character Catalog.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c0750a323f9d8274092bc4bd6a3f2571
-    m_Address: Assets/Project/Core/Scriptable Object/Scene Catalog.asset
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e682090a80c66844d8309394f20092f6
-    m_Address: Assets/Project/Hub/Scriptable Object/Hub World Catalog.asset
+    m_Address: Assets/Project/Core/Scriptable Object/Global Catalog.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -34,5 +29,5 @@ MonoBehaviour:
   m_Settings: {fileID: 11400000, guid: 6db6d27bc1e22c242bc7da9b2138ba3a, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: f9f881b4026405a468652e7d57d676a7, type: 2}
-    - {fileID: 11400000, guid: 0e12d5b6625f1654397d046a79d9ebf9, type: 2}
+    - {fileID: 11400000, guid: 757abcf95692c3348aec79155d26dc83, type: 2}
+    - {fileID: 11400000, guid: 5ac6b9aed4ea70d43a559d91cd49bc86, type: 2}

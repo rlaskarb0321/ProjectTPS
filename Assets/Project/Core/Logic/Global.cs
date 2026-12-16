@@ -11,8 +11,9 @@ namespace ProjectTPS.Core
 
         // 숏컷 Properties
         public static NetworkRunner Runner => Get<NetworkManager>().Runner;
-        public static SceneCatalog SceneCatalog => Get<SceneCatalogHolder>().Catalog;
-        public static string LoadingSceneAddress => SceneCatalog.GetLoadingSceneAddress();
+        public static GlobalCatalogHolder Catalog => Get<GlobalCatalogHolder>();
+        public static string LoadingSceneAddress => Catalog.LoadingSceneAddress;
+        public static PlayerData PlayerData => Get<PlayerDataManager>().Data;
 
         public static void Register<T>(T instance) where T : class, IGlobalInstance
         {
