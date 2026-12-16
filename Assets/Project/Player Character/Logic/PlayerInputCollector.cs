@@ -2,10 +2,11 @@ using UnityEngine;
 
 namespace ProjectTPS.Character
 {
-    // 로컬 키 입력을 읽는다. (1단계: Move 값을 읽어 로그로 확인)
     public class PlayerInputCollector : MonoBehaviour
     {
         private PlayerControls controls;
+
+        public Vector2 Move => controls.Player.Move.ReadValue<Vector2>();
 
         private void Awake()
         {
@@ -20,12 +21,6 @@ namespace ProjectTPS.Character
         private void OnDisable()
         {
             controls.Player.Disable();
-        }
-
-        private void Update()
-        {
-            Vector2 move = controls.Player.Move.ReadValue<Vector2>();
-            Debug.Log(move);
         }
     }
 }

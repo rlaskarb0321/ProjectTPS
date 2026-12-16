@@ -5,38 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="04fb1d56-c209-45d5-996e-58c5467cfd23" name="변경" comment="">
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Logic/IWorldContext.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Logic/IWorldContext.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Logic/IWorldInstance.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Logic/IWorldInstance.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Logic/NetworkRunnerCallbacksBase.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Logic/NetworkRunnerCallbacksBase.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Logic/WorldContext.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Core/Logic/WorldContext.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Hub/Logic/HubNetworkCallbacks.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Hub/Logic/HubNetworkCallbacks.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Data/PlayerNetworkInput.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Data/PlayerNetworkInput.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Input.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Input/Player Controls.inputactions" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Input/Player Controls.inputactions.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Input/PlayerControls.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Input/PlayerControls.cs.meta" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Logic/PlayerCharacter.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Logic/PlayerCharacter.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Logic/PlayerMovement.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Logic/PlayerMovement.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.ProjectTPS/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.ProjectTPS/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Logic/Global.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Core/Logic/Global.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Core/Logic/IWorldMode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Core/Logic/IWorldMode.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Hub/Logic/CinemachineInitializer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Hub/Logic/CinemachineInitializer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Hub/Logic/HubWorldInitializerBase.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Hub/Logic/HubWorldInitializerBase.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Hub/Logic/HubWorldManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Hub/Logic/HubWorldManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Hub/Logic/PlayerInitializer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Hub/Logic/PlayerInitializer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Hub/Prefab/Hub World Manager.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Hub/Prefab/Hub World Manager.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Loading/Logic/LoadingManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Loading/Logic/LoadingManager.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Hub/Logic/HubNetworkCallbacks.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Hub/Logic/HubNetworkCallbacks.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Project/Player Character/Logic/PlayerInputCollector.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Logic/PlayerInputCollector.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Project/Player Character/Prefab/Blue Bot.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Prefab/Blue Bot.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Player Character/Prefab/Blue Bot.prefab.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Prefab/Blue Bot.prefab.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Project/Player Character/Prefab/Red Bot.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Prefab/Red Bot.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Project/Player Character/Prefab/Red Bot.prefab.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Project/Player Character/Prefab/Red Bot.prefab.meta" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -140,7 +115,7 @@
       <workItem from="1797144538762" duration="8279000" />
       <workItem from="1797400876628" duration="10014000" />
       <workItem from="1797416215018" duration="4576000" />
-      <workItem from="1797421417692" duration="270000" />
+      <workItem from="1797421417692" duration="1309000" />
     </task>
     <servers />
   </component>

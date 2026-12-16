@@ -59,6 +59,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 12e4f5d1fc19d384a85865d19647845d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4904281686888273346}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 12e4f5d1fc19d384a85865d19647845d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -3367093153776904321}
   m_SourcePrefab: {fileID: 100100000, guid: 12e4f5d1fc19d384a85865d19647845d, type: 3}
 --- !u!1 &4940538651209216349 stripped
 GameObject:
@@ -82,5 +85,18 @@ MonoBehaviour:
   EnableInterpolation: 1
   Flags: 262146
   NestedObjects: []
-  NetworkedBehaviours: []
+  NetworkedBehaviours:
+  - {fileID: -3367093153776904321}
   ForceRemoteRenderTimeframe: 0
+--- !u!114 &-3367093153776904321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4940538651209216349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79895b17b1839584cbe1831aaa3f4e5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Character.PlayerCharacter

@@ -59,6 +59,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1259228744992577067}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8504173362850838137}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3566568556091636723}
   m_SourcePrefab: {fileID: 100100000, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
 --- !u!1 &3373499398401344836 stripped
 GameObject:
@@ -82,5 +88,33 @@ MonoBehaviour:
   EnableInterpolation: 1
   Flags: 262146
   NestedObjects: []
-  NetworkedBehaviours: []
+  NetworkedBehaviours:
+  - {fileID: 8504173362850838137}
+  - {fileID: 3566568556091636723}
   ForceRemoteRenderTimeframe: 0
+--- !u!114 &8504173362850838137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3373499398401344836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79895b17b1839584cbe1831aaa3f4e5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Character.PlayerCharacter
+--- !u!114 &3566568556091636723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3373499398401344836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c04bc9f1fa8847348a89fb91820114cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Character.PlayerMovement
+  moveSpeed: 5
+  rotationSpeed: 15
