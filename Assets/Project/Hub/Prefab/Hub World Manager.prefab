@@ -62,6 +62,76 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a7d207bafbc1e84da52c613c13fde66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Hub.CinemachineInitializer
+--- !u!1 &3810462175810464620
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 455542872129230520}
+  - component: {fileID: 148923672829800009}
+  - component: {fileID: 2581032701712966453}
+  - component: {fileID: 4184707265511949391}
+  m_Layer: 0
+  m_Name: Player Input Initializer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &455542872129230520
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3810462175810464620}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8724334258943205020}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &148923672829800009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3810462175810464620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49491b7cbbeca4c40b1669e31788d881, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Hub.PlayerInputInitializer
+--- !u!114 &2581032701712966453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3810462175810464620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acc911dba8ef3df44a397a390873af8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Hub.HubNetworkCallbacks
+--- !u!114 &4184707265511949391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3810462175810464620}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d70d6272e3609a45a296b634430476d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Character.PlayerInputCollector
 --- !u!1 &4363360306349286453
 GameObject:
   m_ObjectHideFlags: 0
@@ -94,6 +164,7 @@ Transform:
   m_Children:
   - {fileID: 5502181700777835251}
   - {fileID: 6661615600595665679}
+  - {fileID: 455542872129230520}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2622009980073022490
@@ -108,7 +179,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fa08fda55044eb49af5f4ee984fe0d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Hub.HubWorldManager
-  initializers: []
+  initializers:
+  - {fileID: 3161695920541026487}
+  - {fileID: 9092245117103757128}
+  - {fileID: 148923672829800009}
 --- !u!1 &6842639573579354204
 GameObject:
   m_ObjectHideFlags: 0

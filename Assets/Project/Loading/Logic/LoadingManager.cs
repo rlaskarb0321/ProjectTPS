@@ -16,13 +16,12 @@ namespace ProjectTPS.Loading
 
         private SceneRef currentWorldSceneRef = SceneRef.None;
         private GameObject currentWorldObject;
-
-        public IWorldMode CurrentWorld { get; private set; }
-        public bool IsChanging { get; private set; }
+        private IWorldMode currentWorld;
+        private bool isChanging;
 
         public async UniTask<bool> ChangeWorldAsync(WorldEntry target, CancellationToken ct)
         {
-            if (IsChanging)
+            if (isChanging)
             {
                 Debug.LogError($"[LoadingManager] 이미 World 전환 중입니다. 요청 무시: {target.worldType}", this);
                 return false;
@@ -35,21 +34,24 @@ namespace ProjectTPS.Loading
                 return false;
             }
 
-            IsChanging = true;
+            isChanging = true;
             try
             {
                 await FadeOutAsync(ct);
 
-                // 1. 이전 World 정리
-                if (CurrentWorld != null)
-                    await CurrentWorld.ExitAsync(ct);
+                // 1. 이전 World 정리 (Context를 먼저 내려서 정리 중인 World에 밖에서 접근하지 못하게 한다)
+                if (currentWorld != null)
+                {
+                    Global.Unregister(currentWorld.Context);
+                    await currentWorld.ExitAsync(ct);
+                }
 
                 ReleaseCurrentWorldObject();
 
                 if (currentWorldSceneRef != SceneRef.None)
                     await runner.UnloadScene(currentWorldSceneRef);
 
-                CurrentWorld = null;
+                currentWorld = null;
                 currentWorldSceneRef = SceneRef.None;
 
                 // 2. 목표 World의 맵 씬 로드
@@ -79,14 +81,15 @@ namespace ProjectTPS.Loading
                     return false;
                 }
 
-                CurrentWorld = world;
+                currentWorld = world;
+                Global.Register(world.Context);
 
                 await FadeInAsync(ct);
                 return true;
             }
             finally
             {
-                IsChanging = false;
+                isChanging = false;
             }
         }
 
@@ -148,6 +151,9 @@ namespace ProjectTPS.Loading
 
         private void OnDestroy()
         {
+            if (currentWorld != null)
+                Global.Unregister(currentWorld.Context);
+
             Global.Unregister(this);
         }
     }

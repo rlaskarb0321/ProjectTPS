@@ -16,10 +16,10 @@ namespace ProjectTPS.Hub
 
         public string WorldModeName { get => "Hub World"; }
         public HubWorldCatalog WorldCatalog { get; private set; }
+        public WorldContext Context { get; } = new();
 
         public async UniTask<bool> InitializeAsync(CancellationToken ct)
         {
-            // Catalog는 LoadingManager가 InitializeAsync 직전에 LoadWorldCatalogAsync로 로드해 준다.
             if (WorldCatalog == null)
             {
                 Debug.LogError("[HubWorldManager] Hub World Catalog가 로드되지 않았습니다.", this);
@@ -35,7 +35,7 @@ namespace ProjectTPS.Hub
                     return false;
                 }
 
-                if (await initializer.InitializeAsync(WorldCatalog, ct) == false)
+                if (await initializer.InitializeAsync(WorldCatalog, Context, ct) == false)
                 {
                     Debug.LogError($"[HubWorldManager] {initializer.GetType().Name} 초기화 실패", initializer);
                     return false;
@@ -54,6 +54,7 @@ namespace ProjectTPS.Hub
                     await initializer.ExitAsync(ct);
             }
 
+            Context.Clear();
             ReleaseWorldCatalog();
         }
 

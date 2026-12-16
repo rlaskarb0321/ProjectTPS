@@ -6,6 +6,7 @@ namespace ProjectTPS.Core
     public interface IWorldMode
     {
         public string WorldModeName { get; }
+        WorldContext Context { get; }
 
         UniTask<bool> InitializeAsync(CancellationToken ct);
         
