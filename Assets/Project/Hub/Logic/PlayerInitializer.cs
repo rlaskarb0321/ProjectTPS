@@ -14,6 +14,7 @@ namespace ProjectTPS.Hub
     public class PlayerInitializer : HubWorldInitializerBase
     {
         private AsyncOperationHandle<GameObject> prefabHandle;
+        private AsyncOperationHandle<PlayerCharacterStat> statHandle;
         private PlayerCharacter spawnedCharacter;
 
         public override async UniTask<bool> InitializeAsync(HubWorldCatalog catalog, WorldContext context, CancellationToken ct)
@@ -54,7 +55,17 @@ namespace ProjectTPS.Hub
                 return false;
             }
 
-            // 4. Spawn
+            // 4. 스탯 로드 (Despawn할 때까지 유지)
+            PlayerCharacterStat stat = await LoadStatAsync(character.statAddress);
+            if (stat == null)
+            {
+                ReleasePrefab();
+                return false;
+            }
+
+            ct.ThrowIfCancellationRequested();
+
+            // 5. Spawn (Spawned 전에 스탯을 넣어 둔다)
             Vector3 scale = worldData.characterScale;
             NetworkObject spawned = runner.Spawn(
                 prefab,
@@ -63,19 +74,21 @@ namespace ProjectTPS.Hub
                 runner.LocalPlayer,
                 onBeforeSpawned: (_, obj) =>
                 {
-                    // 크기가 비어 있으면(0,0,0) 프리팹 크기를 그대로 쓴다.
                     if (scale != Vector3.zero)
                         obj.transform.localScale = scale;
+
+                    obj.GetComponent<PlayerCharacter>().SetStat(stat);
                 });
 
             if (spawned == null)
             {
                 Debug.LogError($"[PlayerInitializer] {characterType} Spawn 실패", this);
+                ReleaseStat();
                 ReleasePrefab();
                 return false;
             }
 
-            // 5. World 범위에 등록 (뒤의 Initializer와 World 안의 다른 곳이 찾을 수 있게)
+            // 6. World 범위에 등록
             spawnedCharacter = spawned.GetComponent<PlayerCharacter>();
             context.Register(spawnedCharacter);
             return true;
@@ -88,6 +101,7 @@ namespace ProjectTPS.Hub
                 runner.Despawn(spawnedCharacter.Object);
 
             spawnedCharacter = null;
+            ReleaseStat();
             ReleasePrefab();
             return UniTask.CompletedTask;
         }
@@ -113,8 +127,36 @@ namespace ProjectTPS.Hub
             prefabHandle = default;
         }
 
+        private async UniTask<PlayerCharacterStat> LoadStatAsync(string address)
+        {
+            if (string.IsNullOrEmpty(address))
+            {
+                Debug.LogError("[PlayerInitializer] Character Catalog에 캐릭터 스탯 주소가 비어 있습니다.", this);
+                return null;
+            }
+
+            statHandle = Addressables.LoadAssetAsync<PlayerCharacterStat>(address);
+            PlayerCharacterStat stat = await statHandle.Task;
+
+            if (statHandle.Status == AsyncOperationStatus.Succeeded && stat != null)
+                return stat;
+
+            Debug.LogError($"[PlayerInitializer] 캐릭터 스탯 로드 실패: {address} (Addressable 등록과 주소 확인)", this);
+            ReleaseStat();
+            return null;
+        }
+
+        private void ReleaseStat()
+        {
+            if (statHandle.IsValid())
+                Addressables.Release(statHandle);
+
+            statHandle = default;
+        }
+
         private void OnDestroy()
         {
+            ReleaseStat();
             ReleasePrefab();
         }
     }

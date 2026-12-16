@@ -15,5 +15,7 @@ MonoBehaviour:
   characters:
   - characterType: 0
     prefabAddress: Assets/Project/Player Character/Prefab/Blue Bot.prefab
+    statAddress: Assets/Project/Player Character/Scriptable Object/Blue Bot Stat.asset
   - characterType: 1
     prefabAddress: Assets/Project/Player Character/Prefab/Red Bot.prefab
+    statAddress: 

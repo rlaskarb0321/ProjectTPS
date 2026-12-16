@@ -29,8 +29,9 @@ namespace ProjectTPS.Core
     [Serializable]
     public struct CharacterEntry
     {
-        public ECharacterType characterType;
+        public ECharacterType characterType;        // 캐릭터 코드
         public string prefabAddress;                // 캐릭터 프리팹의 Addressable 주소
+        public string statAddress;                  // 캐릭터의 스탯 Addressable 주소
     }
 
     public enum ECharacterType

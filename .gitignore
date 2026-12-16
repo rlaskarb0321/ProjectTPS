@@ -156,3 +156,7 @@ x86/
 
 # Built Visual Studio Code Extensions
 *.vsix
+
+### JetBrains Rider
+# IDE 개인 설정 (열린 탭, 창 배치 등)
+.idea/

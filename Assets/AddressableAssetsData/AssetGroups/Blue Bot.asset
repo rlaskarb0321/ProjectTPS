@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
-  m_Name: Player Character
+  m_Name: Blue Bot
   m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
-  m_GroupName: Player Character
-  m_GUID: 42538195e13fa114dbe4e57d363df43d
+  m_GroupName: Blue Bot
+  m_GUID: 1821b9ffba1435941ac8e3a402dd41ca
   m_SerializeEntries:
-  - m_GUID: 444b15db218153f4a90c38cb1ef9c235
-    m_Address: Assets/Project/Player Character/Prefab/Red Bot.prefab
+  - m_GUID: 09d341552db7f614fb46bbd87b3bf344
+    m_Address: Assets/Project/Player Character/Scriptable Object/Blue Bot Stat.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -29,5 +29,5 @@ MonoBehaviour:
   m_Settings: {fileID: 11400000, guid: 6db6d27bc1e22c242bc7da9b2138ba3a, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: 97a0c8adcc2165642a9a6cac501c6bc8, type: 2}
-    - {fileID: 11400000, guid: e08a290caf21ed445b42f0b6a7b9fef5, type: 2}
+    - {fileID: 11400000, guid: b5bc8a77e9199544798162daf6e3ec34, type: 2}
+    - {fileID: 11400000, guid: 9dcd3f6131d19e7468c574ea8fe78903, type: 2}
