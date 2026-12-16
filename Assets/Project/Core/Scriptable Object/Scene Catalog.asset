@@ -15,5 +15,6 @@ MonoBehaviour:
   loadingSceneAddress: Assets/Project/Loading/Scenes/Loading Scene.unity
   worlds:
   - worldType: 0
+    worldCatalogAddress: Assets/Project/Hub/Scriptable Object/Hub World Catalog.asset
     worldModeAddress: Assets/Project/Hub/Prefab/Hub World Manager.prefab
     worldSceneAddress: Assets/Project/Hub/Scenes/Hub Scene.unity

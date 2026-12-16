@@ -8,6 +8,8 @@ namespace ProjectTPS.Core
         public string WorldModeName { get; }
 
         UniTask<bool> InitializeAsync(CancellationToken ct);
+        
+        UniTask LoadWorldCatalogAsync(string worldCatalogAddress, CancellationToken ct);
 
         UniTask ExitAsync(CancellationToken ct);
     }

@@ -1,18 +1,31 @@
+using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using ProjectTPS.Core;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace ProjectTPS.Hub
 {
     public class HubWorldManager : MonoBehaviour, IWorldMode
     {
         [SerializeField] private HubWorldInitializerBase[] initializers;
-        
+
+        private AsyncOperationHandle<HubWorldCatalog> worldCatalogHandle;
+
         public string WorldModeName { get => "Hub World"; }
+        public HubWorldCatalog WorldCatalog { get; private set; }
 
         public async UniTask<bool> InitializeAsync(CancellationToken ct)
         {
+            // Catalog는 LoadingManager가 InitializeAsync 직전에 LoadWorldCatalogAsync로 로드해 준다.
+            if (WorldCatalog == null)
+            {
+                Debug.LogError("[HubWorldManager] Hub World Catalog가 로드되지 않았습니다.", this);
+                return false;
+            }
+
             for (int i = 0; i < initializers.Length; i++)
             {
                 HubWorldInitializerBase initializer = initializers[i];
@@ -22,7 +35,7 @@ namespace ProjectTPS.Hub
                     return false;
                 }
 
-                if (await initializer.InitializeAsync(ct) == false)
+                if (await initializer.InitializeAsync(WorldCatalog, ct) == false)
                 {
                     Debug.LogError($"[HubWorldManager] {initializer.GetType().Name} 초기화 실패", initializer);
                     return false;
@@ -40,6 +53,52 @@ namespace ProjectTPS.Hub
                 if (initializer != null)
                     await initializer.ExitAsync(ct);
             }
+
+            ReleaseWorldCatalog();
+        }
+
+        public async UniTask LoadWorldCatalogAsync(string worldCatalogAddress, CancellationToken ct)
+        {
+            if (WorldCatalog != null)
+                return;
+
+            try
+            {
+                worldCatalogHandle = Addressables.LoadAssetAsync<HubWorldCatalog>(worldCatalogAddress);
+                await worldCatalogHandle.Task;
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[HubWorldManager] Hub World Catalog 로드 실패: {worldCatalogAddress} ({e.Message})", this);
+                ReleaseWorldCatalog();
+                return;
+            }
+
+            if (worldCatalogHandle.Status != AsyncOperationStatus.Succeeded || worldCatalogHandle.Result == null)
+            {
+                Debug.LogError($"[HubWorldManager] Hub World Catalog 로드 실패: {worldCatalogAddress} (Addressable 등록과 주소 확인)", this);
+                ReleaseWorldCatalog();
+                return;
+            }
+
+            ct.ThrowIfCancellationRequested();
+            WorldCatalog = worldCatalogHandle.Result;
+        }
+
+        private void ReleaseWorldCatalog()
+        {
+            WorldCatalog = null;
+
+            if (worldCatalogHandle.IsValid())
+                Addressables.Release(worldCatalogHandle);
+
+            worldCatalogHandle = default;
+        }
+
+        // ExitAsync 없이 파괴되는 경우(예: Play 종료)에도 해제되도록 한다.
+        private void OnDestroy()
+        {
+            ReleaseWorldCatalog();
         }
     }
 }

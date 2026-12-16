@@ -21,6 +21,11 @@ MonoBehaviour:
     m_SerializedLabels:
     - FusionScenes
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3795e7507ea2be0459af7090c449f5d6
+    m_Address: Assets/Project/Hub/Timeline/From Boot.playable
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 76a45cf7875ddba439fb167697cd20a9
     m_Address: Assets/Project/Hub/Prefab/Hub Dummy.prefab
     m_ReadOnly: 0

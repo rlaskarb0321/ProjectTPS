@@ -6,8 +6,8 @@ namespace ProjectTPS.Hub
 {
     public abstract class HubWorldInitializerBase : MonoBehaviour
     {
-        // Hub 씬 로드 직후 호출된다. 실패하면 false.
-        public virtual UniTask<bool> InitializeAsync(CancellationToken ct)
+        // Hub 씬 로드 직후 호출된다. catalog는 HubWorldManager가 로드해 둔 Hub World Catalog. 실패하면 false.
+        public virtual UniTask<bool> InitializeAsync(HubWorldCatalog catalog, CancellationToken ct)
         {
             return UniTask.FromResult(true);
         }

@@ -39,8 +39,9 @@ namespace ProjectTPS.Core
     public struct WorldEntry
     {
         public EWorldType worldType;
-        public string worldModeAddress;
-        public string worldSceneAddress;
+        public string worldCatalogAddress;          // World별 캡슐화된 Catalog의 Address
+        public string worldModeAddress;             // World별 Manager Prefab 오브젝트
+        public string worldSceneAddress;            // World별 씬 에셋
     }
 
     public enum EWorldType

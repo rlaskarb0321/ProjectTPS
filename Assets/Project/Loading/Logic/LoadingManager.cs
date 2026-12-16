@@ -69,7 +69,10 @@ namespace ProjectTPS.Loading
                 if (world == null)
                     return false;
 
-                // 4. World 초기화
+                // 4. World Catalog 로드 (World를 만든 WorldEntry의 주소를 그대로 넘긴다)
+                await world.LoadWorldCatalogAsync(target.worldCatalogAddress, ct);
+
+                // 5. World 초기화
                 if (await world.InitializeAsync(ct) == false)
                 {
                     Debug.LogError($"[LoadingManager] {world.WorldModeName} 초기화 실패", this);
