@@ -12,11 +12,12 @@ namespace ProjectTPS.Character
         {
             kcc = GetComponent<KCC>();
             kcc.SetManualUpdate(true);
+
+            ApplyStat();
         }
 
         public override void FixedUpdateNetwork()
         {
-            // 이번 틱에 이 캐릭터의 입력이 없으면 (내 캐릭터가 아니거나 입력이 오지 않음) 멈춘다.
             Vector3 direction = Vector3.zero;
             if (GetInput(out PlayerNetworkInput input))
                 direction = new Vector3(input.move.x, 0f, input.move.y);
@@ -27,6 +28,25 @@ namespace ProjectTPS.Character
                 kcc.SetLookRotation(Quaternion.LookRotation(direction));
 
             kcc.ManualFixedUpdate();
+        }
+
+        private void ApplyStat()
+        {
+            EnvironmentProcessor environment = GetComponent<EnvironmentProcessor>();
+            if (environment == null)
+            {
+                Debug.LogError($"[PlayerMovement] {name}에 EnvironmentProcessor 컴포넌트가 없습니다.", this);
+                return;
+            }
+
+            PlayerCharacterStat stat = GetComponent<PlayerCharacter>().Stat;
+            if (stat == null)
+            {
+                Debug.LogWarning($"[PlayerMovement] {name}의 스탯이 없어 EnvironmentProcessor의 기본 속도를 씁니다.", this);
+                return;
+            }
+
+            environment.KinematicSpeed = stat.walkSpeed;
         }
 
         public override void Render()

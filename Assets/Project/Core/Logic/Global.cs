@@ -14,7 +14,8 @@ namespace ProjectTPS.Core
         public static GlobalCatalogHolder Catalog => Get<GlobalCatalogHolder>();
         public static string LoadingSceneAddress => Catalog.LoadingSceneAddress;
         public static PlayerData PlayerData => Get<PlayerDataManager>().Data;
-        public static WorldContext World => Get<WorldContext>();     // 현재 World의 저장소. World 전환 중에는 등록되어 있지 않다.
+        public static WorldContext World => Get<WorldContext>();
+        public static Camera MainCamera => Get<MainCamera>().MainCam;
 
         public static void Register<T>(T instance) where T : class, IGlobalInstance
         {

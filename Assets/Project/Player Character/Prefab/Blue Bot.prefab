@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &60575353962983178
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6098203676047894717}
+  m_Layer: 0
+  m_Name: Cam Target
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6098203676047894717
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60575353962983178}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.419, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2709693049487007742}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2454595961758545941
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -54,7 +85,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6098203676047894717}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
       insertIndex: -1
@@ -71,7 +105,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
       insertIndex: -1
       addedObject: {fileID: -506598332075702657}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -794246735636430143}
   m_SourcePrefab: {fileID: 100100000, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
+--- !u!4 &2709693049487007742 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
+  m_PrefabInstance: {fileID: 2454595961758545941}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &3373499398401344836 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
@@ -138,6 +180,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79895b17b1839584cbe1831aaa3f4e5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Character.PlayerCharacter
+  camTarget: {fileID: 6098203676047894717}
 --- !u!114 &3566568556091636723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180,7 +223,7 @@ MonoBehaviour:
     ForcePredictedLookRotation: 0
     AllowClientTeleports: 0
     Processors:
-    - {fileID: 4219866145273439913, guid: 1ab62523487a65745ab7ee9663ad9025, type: 3}
+    - {fileID: -794246735636430143}
     MaxPenetrationSteps: 8
     CCDRadiusMultiplier: 0.75
     AntiJitterDistance: {x: 0.025, y: 0.01}
@@ -189,3 +232,26 @@ MonoBehaviour:
     CompressNetworkPosition: 0
     ForceSingleOverlapQuery: 0
     SuppressConvexMeshColliders: 0
+--- !u!114 &-794246735636430143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3373499398401344836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 264c0f9c9a7bf4a4a927334fa1712bf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.AddOns.KCC::Fusion.Addons.KCC.EnvironmentProcessor
+  KinematicSpeed: 8
+  JumpMultiplier: 1
+  Gravity: {x: 0, y: 0, z: 0}
+  RelativePriority: 0
+  MaxGroundAngle: 60
+  DynamicGroundFriction: 20
+  KinematicGroundAcceleration: 50
+  KinematicGroundFriction: 35
+  DynamicAirFriction: 2
+  KinematicAirAcceleration: 5
+  KinematicAirFriction: 2

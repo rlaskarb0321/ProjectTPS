@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a5aade0bd17e554da56ee97543889e1, type: 3}
   m_Name: Blue Bot Stat
   m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Character.PlayerCharacterStat
-  walkSpeed: 1
-  runSpeed: 2
-  sprintSpeed: 3
+  walkSpeed: 3
+  runSpeed: 5
+  sprintSpeed: 8

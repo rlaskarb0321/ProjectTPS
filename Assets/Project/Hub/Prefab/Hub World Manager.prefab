@@ -163,8 +163,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5502181700777835251}
-  - {fileID: 6661615600595665679}
   - {fileID: 455542872129230520}
+  - {fileID: 6661615600595665679}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2622009980073022490
@@ -181,8 +181,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Hub.HubWorldManager
   initializers:
   - {fileID: 3161695920541026487}
-  - {fileID: 9092245117103757128}
   - {fileID: 148923672829800009}
+  - {fileID: 9092245117103757128}
 --- !u!1 &6842639573579354204
 GameObject:
   m_ObjectHideFlags: 0

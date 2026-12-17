@@ -16,6 +16,8 @@ MonoBehaviour:
   - characterType: 0
     prefabAddress: Assets/Project/Player Character/Prefab/Blue Bot.prefab
     statAddress: Assets/Project/Player Character/Scriptable Object/Blue Bot Stat.asset
+    camRigAddress: Assets/Project/Camera Rig/Prefab/Defalt Player Camera Rig Group.prefab
   - characterType: 1
     prefabAddress: Assets/Project/Player Character/Prefab/Red Bot.prefab
     statAddress: 
+    camRigAddress: Assets/Project/Camera Rig/Prefab/Defalt Player Camera Rig Group.prefab
