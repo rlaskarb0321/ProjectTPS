@@ -13,6 +13,7 @@ namespace ProjectTPS.Hub
     public class CinemachineInitializer : HubWorldInitializerBase
     {
         private PlayerCameraRigManager cameraRig;
+        private PlayerStateMachine subscribedStateMachine;
 
         public override async UniTask<bool> InitializeAsync(HubWorldCatalog catalog, WorldContext context, CancellationToken ct)
         {
@@ -50,7 +51,18 @@ namespace ProjectTPS.Hub
             cameraRig.name = $"{playerCharacter.name} Camera Rig Group";
 
             // 4. 캐릭터의 현재 상태에 맞는 VCam으로 빙의
-            cameraRig.ChangeCamera(playerCharacter.CurrentState);
+            if (playerCharacter.TryGetComponent(out PlayerStateMachine stateMachine) == false)
+            {
+                Debug.LogError($"[CinemachineInitializer] {playerCharacter.name}에 PlayerStateMachine이 없습니다.", playerCharacter);
+                ReleaseCameraRig();
+                return false;
+            }
+
+            cameraRig.ChangeCamera(stateMachine.CurrentState);
+
+            // 5. 이후 상태가 바뀔 때마다 VCam 전환
+            stateMachine.OnStateChanged += HandleStateChanged;
+            subscribedStateMachine = stateMachine;
 
             // TODO: 진입 Timeline 바인딩
             return true;
@@ -59,11 +71,27 @@ namespace ProjectTPS.Hub
         public override UniTask ExitAsync(CancellationToken ct)
         {
             // 캐릭터가 Despawn되기 전에 연결부터 끊는다.
+            UnsubscribeStateChanged();
+
             if (cameraRig != null)
                 cameraRig.SetTrackingTarget(null);
 
             ReleaseCameraRig();
             return UniTask.CompletedTask;
+        }
+
+        private void HandleStateChanged(ECharacterState prev, ECharacterState next)
+        {
+            if (cameraRig != null)
+                cameraRig.ChangeCamera(next);
+        }
+
+        private void UnsubscribeStateChanged()
+        {
+            if (subscribedStateMachine != null)
+                subscribedStateMachine.OnStateChanged -= HandleStateChanged;
+
+            subscribedStateMachine = null;
         }
 
         private async UniTask<PlayerCameraRigManager> CreateCameraRigAsync(string address)
@@ -113,6 +141,7 @@ namespace ProjectTPS.Hub
         // ExitAsync 없이 파괴되는 경우(예: Play 종료)에도 해제되도록 한다.
         private void OnDestroy()
         {
+            UnsubscribeStateChanged();
             ReleaseCameraRig();
         }
     }

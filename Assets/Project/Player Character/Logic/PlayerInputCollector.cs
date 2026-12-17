@@ -7,6 +7,7 @@ namespace ProjectTPS.Character
         private PlayerControls controls;
 
         public Vector2 Move => controls.Player.Move.ReadValue<Vector2>();
+        public bool IsWalking => controls.Player.WalkToggle.IsPressed();
 
         private void Awake()
         {

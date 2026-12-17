@@ -101,13 +101,13 @@ PrefabInstance:
       addedObject: {fileID: 8504173362850838137}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3566568556091636723}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
-      insertIndex: -1
       addedObject: {fileID: -506598332075702657}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
       insertIndex: -1
       addedObject: {fileID: -794246735636430143}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8003872635238480415}
   m_SourcePrefab: {fileID: 100100000, guid: 8292579f32194c046aee15d3ef5fb3ac, type: 3}
 --- !u!4 &2709693049487007742 stripped
 Transform:
@@ -166,7 +166,7 @@ MonoBehaviour:
   NetworkedBehaviours:
   - {fileID: -506598332075702657}
   - {fileID: 8504173362850838137}
-  - {fileID: 3566568556091636723}
+  - {fileID: 8003872635238480415}
   ForceRemoteRenderTimeframe: 0
 --- !u!114 &8504173362850838137
 MonoBehaviour:
@@ -181,18 +181,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Character.PlayerCharacter
   camTarget: {fileID: 6098203676047894717}
---- !u!114 &3566568556091636723
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3373499398401344836}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c04bc9f1fa8847348a89fb91820114cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Character.PlayerMovement
 --- !u!114 &-506598332075702657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -255,3 +243,19 @@ MonoBehaviour:
   DynamicAirFriction: 2
   KinematicAirAcceleration: 5
   KinematicAirFriction: 2
+--- !u!114 &8003872635238480415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3373499398401344836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df033a277a87da449969028a75cf6bb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Character.PlayerStateMachine
+  stateTypes: 0000000001000000020000000300000004000000
+  _CurrentState: 0
+  _IsSprintMode:
+    RawValue: 0

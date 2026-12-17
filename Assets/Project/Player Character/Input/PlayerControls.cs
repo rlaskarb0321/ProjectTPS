@@ -102,6 +102,15 @@ namespace ProjectTPS.Character
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""Walk Toggle"",
+                    ""type"": ""Button"",
+                    ""id"": ""2420ebd2-6102-44f8-a4cf-4a326a85d769"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -170,6 +179,17 @@ namespace ProjectTPS.Character
                     ""action"": ""Move"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c412e281-2928-4382-90f2-a5fd94c6ce10"",
+                    ""path"": ""<Keyboard>/leftAlt"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""Walk Toggle"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -207,6 +227,7 @@ namespace ProjectTPS.Character
             // Player
             m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
             m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
+            m_Player_WalkToggle = m_Player.FindAction("Walk Toggle", throwIfNotFound: true);
         }
 
         ~@PlayerControls()
@@ -288,6 +309,7 @@ namespace ProjectTPS.Character
         private readonly InputActionMap m_Player;
         private List<IPlayerActions> m_PlayerActionsCallbackInterfaces = new List<IPlayerActions>();
         private readonly InputAction m_Player_Move;
+        private readonly InputAction m_Player_WalkToggle;
         /// <summary>
         /// Provides access to input actions defined in input action map "Player".
         /// </summary>
@@ -303,6 +325,10 @@ namespace ProjectTPS.Character
             /// Provides access to the underlying input action "Player/Move".
             /// </summary>
             public InputAction @Move => m_Wrapper.m_Player_Move;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/WalkToggle".
+            /// </summary>
+            public InputAction @WalkToggle => m_Wrapper.m_Player_WalkToggle;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -332,6 +358,9 @@ namespace ProjectTPS.Character
                 @Move.started += instance.OnMove;
                 @Move.performed += instance.OnMove;
                 @Move.canceled += instance.OnMove;
+                @WalkToggle.started += instance.OnWalkToggle;
+                @WalkToggle.performed += instance.OnWalkToggle;
+                @WalkToggle.canceled += instance.OnWalkToggle;
             }
 
             /// <summary>
@@ -346,6 +375,9 @@ namespace ProjectTPS.Character
                 @Move.started -= instance.OnMove;
                 @Move.performed -= instance.OnMove;
                 @Move.canceled -= instance.OnMove;
+                @WalkToggle.started -= instance.OnWalkToggle;
+                @WalkToggle.performed -= instance.OnWalkToggle;
+                @WalkToggle.canceled -= instance.OnWalkToggle;
             }
 
             /// <summary>
@@ -419,6 +451,13 @@ namespace ProjectTPS.Character
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnMove(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Walk Toggle" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnWalkToggle(InputAction.CallbackContext context);
         }
     }
 }

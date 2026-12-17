@@ -55,17 +55,14 @@ MonoBehaviour:
   - name: Walking
     characterState: 1
     cameraRig: {fileID: 2938602651305445621}
-  - name: Running
-    characterState: 2
-    cameraRig: {fileID: 2938602651305445621}
   - name: Sprinting
-    characterState: 3
+    characterState: 2
     cameraRig: {fileID: 6383102057192626879}
   - name: Aim Left
-    characterState: 4
+    characterState: 3
     cameraRig: {fileID: 6119074851915791715}
   - name: Aim Right
-    characterState: 5
+    characterState: 4
     cameraRig: {fileID: 8618369051228476789}
 --- !u!1 &4988612330279543878
 GameObject:
@@ -162,7 +159,7 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 0, z: -10}
+  FollowOffset: {x: 0, y: 1.54, z: -5.12}
 --- !u!114 &3492027066653593736
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,7 +202,7 @@ GameObject:
   - component: {fileID: 4189750436213267934}
   - component: {fileID: 4374231996961969139}
   m_Layer: 0
-  m_Name: Idle/Walking/Running Rig
+  m_Name: Locomotion Rig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

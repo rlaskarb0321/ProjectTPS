@@ -21,6 +21,7 @@ namespace ProjectTPS.Hub
                 move = collector.Move
             };
 
+            data.buttons.Set(EPlayerButton.WalkToggle, collector.IsWalking);
             input.Set(data);
         }
     }
