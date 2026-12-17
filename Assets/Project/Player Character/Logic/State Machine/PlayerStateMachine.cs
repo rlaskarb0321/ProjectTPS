@@ -124,7 +124,9 @@ namespace ProjectTPS.Character
             states[prev].OnExitState();
             CurrentState = next.StateType;
             next.OnEnterState();
-            OnStateChanged?.Invoke(prev, CurrentState);
+
+            if (prev != CurrentState)
+                OnStateChanged?.Invoke(prev, CurrentState);
         }
 
         private PlayerStateBase CreateState(ECharacterState type)
