@@ -12,5 +12,6 @@ namespace ProjectTPS.Character
     public enum EPlayerButton
     {
         WalkToggle = 0,
+        Sprint = 1,
     }
 }

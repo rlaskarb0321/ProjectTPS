@@ -8,14 +8,22 @@ namespace ProjectTPS.Character
         public override ECharacterState StateType => ECharacterState.Idle;
         public override ECharacterState[] Transitions => new[]
         {
-            ECharacterState.Walking,
+            ECharacterState.Locomotion,
             ECharacterState.Sprinting,
             ECharacterState.AimLeft,
             ECharacterState.AimRight
         };
         public override int TransitionPriority => 10;
 
-        public override bool CanEnterState() => true;
+        public override bool CanEnterState(ECharacterState prevState, in PlayerNetworkInput input, bool inputArrived)
+        {
+            if (inputArrived == false)
+                return false;
+            
+            bool hasMove = input.move.sqrMagnitude > 0.001f;
+            
+            return !hasMove;
+        }
 
         public override bool CanExitState(in PlayerNetworkInput input, bool inputArrived)
         {
@@ -26,14 +34,9 @@ namespace ProjectTPS.Character
             return IsPlayerActing(input);
         }
 
-        public override void OnUpdateState(in PlayerNetworkInput input, bool inputArrived)
+        public override void OnUpdateState(in PlayerNetworkInput input, bool inputArrived, NetworkButtons previousButtons)
         {
-            if (inputArrived == true)
-                return;
-            if (IsPlayerActing(input) == true)
-                return;
-            
-            // Idle 진행중
+            Context.kcc.SetInputDirection(Vector3.zero);
         }
 
         private bool IsPlayerActing(in PlayerNetworkInput input)

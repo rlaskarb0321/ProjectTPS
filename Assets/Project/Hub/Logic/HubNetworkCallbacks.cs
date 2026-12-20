@@ -18,10 +18,10 @@ namespace ProjectTPS.Hub
         {
             PlayerNetworkInput data = new PlayerNetworkInput
             {
-                move = collector.Move
+                move = collector.Move,
+                buttons = collector.ConsumeButtons()
             };
 
-            data.buttons.Set(EPlayerButton.WalkToggle, collector.IsWalking);
             input.Set(data);
         }
     }

@@ -11,5 +11,6 @@ namespace ProjectTPS.Character
         public float walkSpeed;
         public float runSpeed;
         public float sprintSpeed;
+        public float aimLocoSpeed;
     }
 }

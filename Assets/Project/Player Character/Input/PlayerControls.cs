@@ -111,6 +111,15 @@ namespace ProjectTPS.Character
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Sprint Held"",
+                    ""type"": ""Button"",
+                    ""id"": ""98e0f13c-a04d-4926-8bc0-a53fd487d1b4"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -190,6 +199,17 @@ namespace ProjectTPS.Character
                     ""action"": ""Walk Toggle"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4a2b517e-17b8-4e5a-879a-9d68d9a89f00"",
+                    ""path"": ""<Keyboard>/leftCtrl"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""Sprint Held"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -228,6 +248,7 @@ namespace ProjectTPS.Character
             m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
             m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
             m_Player_WalkToggle = m_Player.FindAction("Walk Toggle", throwIfNotFound: true);
+            m_Player_SprintHeld = m_Player.FindAction("Sprint Held", throwIfNotFound: true);
         }
 
         ~@PlayerControls()
@@ -310,6 +331,7 @@ namespace ProjectTPS.Character
         private List<IPlayerActions> m_PlayerActionsCallbackInterfaces = new List<IPlayerActions>();
         private readonly InputAction m_Player_Move;
         private readonly InputAction m_Player_WalkToggle;
+        private readonly InputAction m_Player_SprintHeld;
         /// <summary>
         /// Provides access to input actions defined in input action map "Player".
         /// </summary>
@@ -329,6 +351,10 @@ namespace ProjectTPS.Character
             /// Provides access to the underlying input action "Player/WalkToggle".
             /// </summary>
             public InputAction @WalkToggle => m_Wrapper.m_Player_WalkToggle;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/SprintHeld".
+            /// </summary>
+            public InputAction @SprintHeld => m_Wrapper.m_Player_SprintHeld;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -361,6 +387,9 @@ namespace ProjectTPS.Character
                 @WalkToggle.started += instance.OnWalkToggle;
                 @WalkToggle.performed += instance.OnWalkToggle;
                 @WalkToggle.canceled += instance.OnWalkToggle;
+                @SprintHeld.started += instance.OnSprintHeld;
+                @SprintHeld.performed += instance.OnSprintHeld;
+                @SprintHeld.canceled += instance.OnSprintHeld;
             }
 
             /// <summary>
@@ -378,6 +407,9 @@ namespace ProjectTPS.Character
                 @WalkToggle.started -= instance.OnWalkToggle;
                 @WalkToggle.performed -= instance.OnWalkToggle;
                 @WalkToggle.canceled -= instance.OnWalkToggle;
+                @SprintHeld.started -= instance.OnSprintHeld;
+                @SprintHeld.performed -= instance.OnSprintHeld;
+                @SprintHeld.canceled -= instance.OnSprintHeld;
             }
 
             /// <summary>
@@ -458,6 +490,13 @@ namespace ProjectTPS.Character
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnWalkToggle(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Sprint Held" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnSprintHeld(InputAction.CallbackContext context);
         }
     }
 }

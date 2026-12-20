@@ -52,7 +52,7 @@ MonoBehaviour:
   - name: Idle
     characterState: 0
     cameraRig: {fileID: 2938602651305445621}
-  - name: Walking
+  - name: Locomotion
     characterState: 1
     cameraRig: {fileID: 2938602651305445621}
   - name: Sprinting

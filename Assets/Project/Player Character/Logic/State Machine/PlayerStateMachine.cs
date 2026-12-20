@@ -10,17 +10,26 @@ namespace ProjectTPS.Character
     {
         public readonly KCC kcc;
         public readonly PlayerStateMachine stateMachine;
+        public readonly PlayerCharacterStat stat;
 
-        public PlayerComponentContext(KCC kcc, PlayerStateMachine stateMachine)
+        public PlayerComponentContext
+        (
+            KCC kcc,
+            PlayerStateMachine stateMachine,
+            PlayerCharacterStat stat
+        )
         {
             this.kcc = kcc;
             this.stateMachine = stateMachine;
+            this.stat = stat;
         }
     }
 
+    [System.Serializable]
     public struct PlayerNetworkState : INetworkStruct
     {
-        public NetworkBool isSprintMode;
+        public NetworkBool isWalkMode;
+        public float desiredLocomotionSpeed;
     }
     
     public class PlayerStateMachine : NetworkBehaviour
@@ -30,7 +39,7 @@ namespace ProjectTPS.Character
         [SerializeField] private ECharacterState[] stateTypes =
         {
             ECharacterState.Idle,
-            ECharacterState.Walking,
+            ECharacterState.Locomotion,
             ECharacterState.Sprinting,
             ECharacterState.AimLeft,
             ECharacterState.AimRight
@@ -41,6 +50,7 @@ namespace ProjectTPS.Character
 
         [Networked] public ECharacterState CurrentState { get; private set; }
         [Networked] public ref PlayerNetworkState NetworkState => ref MakeRef<PlayerNetworkState>();
+        [Networked] private NetworkButtons PreviousButtons { get; set; }
         
         public override void Spawned()
         {
@@ -48,9 +58,12 @@ namespace ProjectTPS.Character
             componentContext = new PlayerComponentContext
             (
                 GetComponent<KCC>(),
-                this
+                this,
+                GetComponent<PlayerCharacter>().Stat
             );
-            
+
+            componentContext.kcc.SetManualUpdate(true);
+
             foreach (ECharacterState type in stateTypes)
             {
                 if (states.ContainsKey(type))
@@ -81,36 +94,54 @@ namespace ProjectTPS.Character
         public override void FixedUpdateNetwork()
         {
             if (states == null)
+            {
+                componentContext.kcc.ManualFixedUpdate();
                 return;
+            }
 
             bool inputArrived = false;
             PlayerNetworkInput input;
+            NetworkButtons previousButtons;
             PlayerStateBase current = null;
             PlayerStateBase next = null;
 
             inputArrived = GetInput(out input);
+
+            // 덮어쓰기 전 값을 잡아 두고, 저장은 여기서 한 번만 한다.
+            // 입력이 도착하지 않은 틱은 저장하지 않는다. (기본값 0으로 덮으면 다음 틱에 "방금 눌림"이 잘못 잡힌다)
+            previousButtons = PreviousButtons;
+            if (inputArrived == true)
+                PreviousButtons = input.buttons;
+
             current = states[CurrentState];
-            current.OnUpdateState(input, inputArrived);
+            current.OnUpdateState(input, inputArrived, previousButtons);
+            componentContext.kcc.ManualFixedUpdate();
 
             if (current.CanExitState(input, inputArrived) == false)
                 return;
 
-            next = FindNextState(current);
+            next = FindNextState(current, input, inputArrived);
             
             if (next != null)
                 ChangeState(next);
         }
 
-        private PlayerStateBase FindNextState(PlayerStateBase current)
+        public override void Render()
+        {
+            componentContext.kcc.ManualRenderUpdate();
+        }
+
+        private PlayerStateBase FindNextState(PlayerStateBase current, in PlayerNetworkInput input, bool inputArrived)
         {
             PlayerStateBase highPriority = null;
 
             foreach (ECharacterState transition in current.Transitions)
             {
                 if (states.TryGetValue(transition, out PlayerStateBase candidate) == false) continue;
-                if (candidate.CanEnterState() == false) continue;
+                if (current.StateType == candidate.StateType) continue;
+                if (candidate.CanEnterState(CurrentState, input, inputArrived) == false) continue;
 
-                if (highPriority == null || highPriority.TransitionPriority < candidate.TransitionPriority)
+                if (highPriority == null || highPriority.TransitionPriority <= candidate.TransitionPriority)
                     highPriority = candidate;
             }
 
@@ -123,6 +154,7 @@ namespace ProjectTPS.Character
 
             states[prev].OnExitState();
             CurrentState = next.StateType;
+            print($"Current: {CurrentState}");
             next.OnEnterState();
 
             if (prev != CurrentState)
@@ -134,7 +166,7 @@ namespace ProjectTPS.Character
             switch (type)
             {
                 case ECharacterState.Idle: return new IdleState();
-                case ECharacterState.Walking: return new WalkingState();
+                case ECharacterState.Locomotion: return new LocomotionState();
                 case ECharacterState.Sprinting: return new SprintState();
                 default:
                     Debug.LogError($"[PlayerStateMachine] {type} 상태 클래스가 아직 없습니다.", this);
