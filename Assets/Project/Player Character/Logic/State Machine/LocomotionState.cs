@@ -59,7 +59,7 @@ namespace ProjectTPS.Character
 
             networkState.desiredLocomotionSpeed = networkState.isWalkMode ?
                 Context.stat.walkSpeed : Context.stat.runSpeed;
-            direction = new Vector3(input.move.x, 0f, input.move.y);
+            direction = GetCameraRelativeDirection(input);
             Context.kcc.SetInputDirection(direction);
 
             if (direction.sqrMagnitude > 0.0001f)

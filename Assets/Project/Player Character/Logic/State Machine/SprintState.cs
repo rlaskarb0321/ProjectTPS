@@ -21,7 +21,6 @@ namespace ProjectTPS.Character
                 return false;
             
             bool sprintHeld = input.buttons.IsSet(EPlayerButton.Sprint);
-            Debug.Log(sprintHeld);
             bool hasMove = input.move.sqrMagnitude > 0.001f;
             
             if (sprintHeld == false || hasMove == false)
@@ -51,7 +50,7 @@ namespace ProjectTPS.Character
             Vector3 direction;
 
             networkState.desiredLocomotionSpeed = Context.stat.sprintSpeed;
-            direction = new Vector3(input.move.x, 0f, input.move.y);
+            direction = GetCameraRelativeDirection(input);
             Context.kcc.SetInputDirection(direction);
 
             if (direction.sqrMagnitude > 0.0001f)

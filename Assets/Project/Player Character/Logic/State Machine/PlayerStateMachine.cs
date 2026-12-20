@@ -30,10 +30,15 @@ namespace ProjectTPS.Character
     {
         public NetworkBool isWalkMode;
         public float desiredLocomotionSpeed;
+        public float cameraYaw;
+        public float cameraPitch;
     }
     
     public class PlayerStateMachine : NetworkBehaviour
     {
+        private const float MinCameraPitch = -60f;
+        private const float MaxCameraPitch = 30f;
+
         public event Action<ECharacterState, ECharacterState> OnStateChanged;
         
         [SerializeField] private ECharacterState[] stateTypes =
@@ -47,6 +52,7 @@ namespace ProjectTPS.Character
 
         private Dictionary<ECharacterState, PlayerStateBase> states;
         private PlayerComponentContext componentContext;
+        private Transform cameraTarget;
 
         [Networked] public ECharacterState CurrentState { get; private set; }
         [Networked] public ref PlayerNetworkState NetworkState => ref MakeRef<PlayerNetworkState>();
@@ -63,6 +69,10 @@ namespace ProjectTPS.Character
             );
 
             componentContext.kcc.SetManualUpdate(true);
+            cameraTarget = GetComponent<PlayerCharacter>().CamTarget;
+
+            if (HasStateAuthority)
+                NetworkState.cameraYaw = transform.eulerAngles.y;
 
             foreach (ECharacterState type in stateTypes)
             {
@@ -106,12 +116,13 @@ namespace ProjectTPS.Character
             PlayerStateBase next = null;
 
             inputArrived = GetInput(out input);
-
-            // 덮어쓰기 전 값을 잡아 두고, 저장은 여기서 한 번만 한다.
-            // 입력이 도착하지 않은 틱은 저장하지 않는다. (기본값 0으로 덮으면 다음 틱에 "방금 눌림"이 잘못 잡힌다)
             previousButtons = PreviousButtons;
+            
             if (inputArrived == true)
                 PreviousButtons = input.buttons;
+
+            if (inputArrived == true)
+                ApplyCameraInput(input);
 
             current = states[CurrentState];
             current.OnUpdateState(input, inputArrived, previousButtons);
@@ -129,6 +140,17 @@ namespace ProjectTPS.Character
         public override void Render()
         {
             componentContext.kcc.ManualRenderUpdate();
+
+            if (cameraTarget != null)
+                cameraTarget.rotation = Quaternion.Euler(NetworkState.cameraPitch, NetworkState.cameraYaw, 0f);
+        }
+
+        private void ApplyCameraInput(in PlayerNetworkInput input)
+        {
+            ref PlayerNetworkState networkState = ref NetworkState;
+
+            networkState.cameraYaw = Mathf.Repeat(networkState.cameraYaw + input.cameraYawDelta + 180f, 360f) - 180f;
+            networkState.cameraPitch = Mathf.Clamp(networkState.cameraPitch + input.cameraPitchDelta, MinCameraPitch, MaxCameraPitch);
         }
 
         private PlayerStateBase FindNextState(PlayerStateBase current, in PlayerNetworkInput input, bool inputArrived)

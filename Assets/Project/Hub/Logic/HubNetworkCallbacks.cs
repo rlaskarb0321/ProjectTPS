@@ -1,6 +1,7 @@
 using Fusion;
 using ProjectTPS.Character;
 using ProjectTPS.Core;
+using UnityEngine;
 
 namespace ProjectTPS.Hub
 {
@@ -16,10 +17,13 @@ namespace ProjectTPS.Hub
 
         public override void OnInput(NetworkRunner runner, NetworkInput input)
         {
+            Vector2 cameraDelta = collector.ConsumeCameraDelta();
             PlayerNetworkInput data = new PlayerNetworkInput
             {
                 move = collector.Move,
-                buttons = collector.ConsumeButtons()
+                buttons = collector.ConsumeButtons(),
+                cameraYawDelta = cameraDelta.x,
+                cameraPitchDelta = cameraDelta.y
             };
 
             input.Set(data);

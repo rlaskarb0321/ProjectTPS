@@ -120,6 +120,24 @@ namespace ProjectTPS.Character
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Look"",
+                    ""type"": ""Value"",
+                    ""id"": ""609e95f5-6662-4f17-8e25-fe3e835e58e2"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""Cursor Lock Toggle"",
+                    ""type"": ""Button"",
+                    ""id"": ""1d119aad-327b-4536-846f-6467a888c3b9"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -210,6 +228,28 @@ namespace ProjectTPS.Character
                     ""action"": ""Sprint Held"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c26f7d68-e181-4410-bdaf-21ed7b96ba2c"",
+                    ""path"": ""<Mouse>/delta"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""Look"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1a6cceb7-92aa-45c8-b19f-efad629fd855"",
+                    ""path"": ""<Keyboard>/slash"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""Cursor Lock Toggle"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -249,6 +289,8 @@ namespace ProjectTPS.Character
             m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
             m_Player_WalkToggle = m_Player.FindAction("Walk Toggle", throwIfNotFound: true);
             m_Player_SprintHeld = m_Player.FindAction("Sprint Held", throwIfNotFound: true);
+            m_Player_Look = m_Player.FindAction("Look", throwIfNotFound: true);
+            m_Player_CursorLockToggle = m_Player.FindAction("Cursor Lock Toggle", throwIfNotFound: true);
         }
 
         ~@PlayerControls()
@@ -332,6 +374,8 @@ namespace ProjectTPS.Character
         private readonly InputAction m_Player_Move;
         private readonly InputAction m_Player_WalkToggle;
         private readonly InputAction m_Player_SprintHeld;
+        private readonly InputAction m_Player_Look;
+        private readonly InputAction m_Player_CursorLockToggle;
         /// <summary>
         /// Provides access to input actions defined in input action map "Player".
         /// </summary>
@@ -355,6 +399,14 @@ namespace ProjectTPS.Character
             /// Provides access to the underlying input action "Player/SprintHeld".
             /// </summary>
             public InputAction @SprintHeld => m_Wrapper.m_Player_SprintHeld;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/Look".
+            /// </summary>
+            public InputAction @Look => m_Wrapper.m_Player_Look;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/CursorLockToggle".
+            /// </summary>
+            public InputAction @CursorLockToggle => m_Wrapper.m_Player_CursorLockToggle;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -390,6 +442,12 @@ namespace ProjectTPS.Character
                 @SprintHeld.started += instance.OnSprintHeld;
                 @SprintHeld.performed += instance.OnSprintHeld;
                 @SprintHeld.canceled += instance.OnSprintHeld;
+                @Look.started += instance.OnLook;
+                @Look.performed += instance.OnLook;
+                @Look.canceled += instance.OnLook;
+                @CursorLockToggle.started += instance.OnCursorLockToggle;
+                @CursorLockToggle.performed += instance.OnCursorLockToggle;
+                @CursorLockToggle.canceled += instance.OnCursorLockToggle;
             }
 
             /// <summary>
@@ -410,6 +468,12 @@ namespace ProjectTPS.Character
                 @SprintHeld.started -= instance.OnSprintHeld;
                 @SprintHeld.performed -= instance.OnSprintHeld;
                 @SprintHeld.canceled -= instance.OnSprintHeld;
+                @Look.started -= instance.OnLook;
+                @Look.performed -= instance.OnLook;
+                @Look.canceled -= instance.OnLook;
+                @CursorLockToggle.started -= instance.OnCursorLockToggle;
+                @CursorLockToggle.performed -= instance.OnCursorLockToggle;
+                @CursorLockToggle.canceled -= instance.OnCursorLockToggle;
             }
 
             /// <summary>
@@ -497,6 +561,20 @@ namespace ProjectTPS.Character
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnSprintHeld(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Look" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnLook(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Cursor Lock Toggle" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnCursorLockToggle(InputAction.CallbackContext context);
         }
     }
 }
