@@ -27,7 +27,7 @@ namespace ProjectTPS.Hub
             }
 
             // 1. 진입 데이터 (위치, 회전, 크기)
-            if (catalog.TryGetWorldData(EPreviousScene.Boot, out HubWorldData worldData) == false)
+            if (catalog.TryGetHubEntryData(EHubEntry.Boot, out HubEntryData worldData) == false)
             {
                 Debug.LogError("[PlayerInitializer] Hub World Catalog에 Boot 진입 데이터가 없습니다.", this);
                 return false;

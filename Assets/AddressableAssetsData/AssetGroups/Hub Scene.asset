@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: Hub Scene
   m_GUID: a7b57322986e93649ac0e1d56d41fb13
   m_SerializeEntries:
+  - m_GUID: 1250e5231b951784ba6e79db89d020e1
+    m_Address: Assets/Project/Hub/Timeline/From Leave Session.playable
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2f0b7910deab45049876517742c810d1
     m_Address: Assets/Project/Hub/Scenes/Hub Scene.unity
     m_ReadOnly: 0
@@ -26,8 +31,18 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4b174014d0e086c4987be33bbd5a5d69
+    m_Address: Assets/Project/Hub/Timeline/From Join Session.playable
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 76a45cf7875ddba439fb167697cd20a9
     m_Address: Assets/Project/Hub/Prefab/Hub Dummy.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 99a68be726cf45544a79a2badffa49f1
+    m_Address: Assets/Project/Hub/Timeline/From Host Session.playable
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

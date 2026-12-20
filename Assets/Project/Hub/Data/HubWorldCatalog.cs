@@ -8,16 +8,16 @@ namespace ProjectTPS.Hub
         menuName = "ProjectTPS/Data/Hub/Hub World Catalog")]
     public class HubWorldCatalog : AddressableData
     {
-        [SerializeField] private HubWorldData[] worldDatas;
+        [SerializeField] private HubEntryData[] hubEntryDatas;
 
-        // previousScene에서 Hub로 들어올 때 쓸 데이터를 찾는다. 없으면 false.
-        public bool TryGetWorldData(EPreviousScene previousScene, out HubWorldData data)
+        // Hub로 들어온 경위에 맞는 쓸 데이터를 찾는다. 없으면 false.
+        public bool TryGetHubEntryData(EHubEntry hubEntry, out HubEntryData data)
         {
-            foreach (HubWorldData worldData in worldDatas)
+            foreach (HubEntryData entryData in hubEntryDatas)
             {
-                if (worldData.previousScene == previousScene)
+                if (entryData.hubEntry == hubEntry)
                 {
-                    data = worldData;
+                    data = entryData;
                     return true;
                 }
             }
@@ -28,18 +28,22 @@ namespace ProjectTPS.Hub
     }
 
     [System.Serializable]
-    public enum EPreviousScene
+    public enum EHubEntry
     {
         Boot,
+        HostSession,
+        JoinSession,
+        LeaveSession
     }
 
     [System.Serializable]
-    public struct HubWorldData
+    public struct HubEntryData
     {
-        [Header("이전 씬")]
-        public EPreviousScene previousScene;
-        
+        [Header("허브에 오게된 경우")]
+        public EHubEntry hubEntry;
+
         [Header("캐릭터 Transform")]
+        public bool shouldChangePos;
         public Vector3 characterPosition;
         public Vector3 characterRotation;
         public Vector3 characterScale;
