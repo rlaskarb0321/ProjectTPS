@@ -19,17 +19,33 @@ namespace ProjectTPS.Loading
         private IWorldMode currentWorld;
         private bool isChanging;
 
-        // target World로 전환한다.
-        // onWorldExited: 이전 World를 모두 정리한 뒤, 새 World를 로드하기 전에 실행할 작업 (예: Runner 전환).
-        //                화면이 가려진 상태에서 실행되고, 새 World는 그 작업이 끝난 시점의 Runner로 로드된다.
-        public async UniTask<bool> ChangeWorldAsync(WorldEntry target, CancellationToken ct, ENetworkEntry netEntry,
-            Func<CancellationToken, UniTask> onWorldExited = null)
+        // ExitWorldAsync가 시작되어 EnterWorldAsync를 기다리는 중인가. (화면이 가려진 상태)
+        public bool IsWorldExited { get; private set; }
+
+        // 지금 ExitWorldAsync를 시작할 수 있는가.
+        public bool CanExitWorld { get => isChanging == false && IsWorldExited == false; }
+
+        // target World로 전환한다. (나가기 → 들어가기를 한 번에)
+        // 사이에 할 일(Runner 전환 등)이 있으면 ExitWorldAsync와 EnterWorldAsync를 직접 나눠 부른다.
+        public async UniTask<bool> ChangeWorldAsync(WorldEntry target, CancellationToken ct, ENetworkEntry netEntry)
+        {
+            if (await ExitWorldAsync(ct) == false)
+                return false;
+
+            return await EnterWorldAsync(target, ct, netEntry);
+        }
+
+        // 1. 화면을 가리고 현재 World를 정리한다. 끝나도 화면은 가려진 채로 EnterWorldAsync를 기다린다.
+        //    부른 쪽은 반드시 EnterWorldAsync를 불러야 한다. (도중에 예외가 나도 IsWorldExited면 다시 들어갈 수 있다)
+        public async UniTask<bool> ExitWorldAsync(CancellationToken ct)
         {
             NetworkRunner runner;
+            IWorldMode exitingWorld;
+            SceneRef exitingSceneRef;
 
-            if (isChanging)
+            if (CanExitWorld == false)
             {
-                Debug.LogError($"[LoadingManager] 이미 World 전환 중입니다. 요청 무시: {target.worldType}", this);
+                Debug.LogError("[LoadingManager] 이미 World 전환 중이거나 EnterWorldAsync를 기다리는 중입니다. 요청 무시", this);
                 return false;
             }
 
@@ -40,38 +56,63 @@ namespace ProjectTPS.Loading
                 return false;
             }
 
+            // 여기서부터 나가기가 시작된 것으로 본다. 상태를 먼저 비워 두어, 도중에 예외가 나도 다시 들어갈 수 있게 한다.
+            exitingWorld = currentWorld;
+            exitingSceneRef = currentWorldSceneRef;
+            currentWorld = null;
+            currentWorldSceneRef = SceneRef.None;
+            IsWorldExited = true;
+
             isChanging = true;
             try
             {
                 await FadeOutAsync(ct);
 
-                if (currentWorld != null)
+                if (exitingWorld != null)
                 {
-                    Global.Unregister(currentWorld.Context);
-                    await currentWorld.ExitAsync(ct);
+                    Global.Unregister(exitingWorld.Context);
+                    await exitingWorld.ExitAsync(ct);
                 }
 
                 ReleaseCurrentWorldObject();
 
-                if (currentWorldSceneRef != SceneRef.None)
-                    await runner.UnloadScene(currentWorldSceneRef);
+                // 이 씬을 로드한 Runner(전환 전 Runner)로 언로드한다.
+                if (exitingSceneRef != SceneRef.None)
+                    await runner.UnloadScene(exitingSceneRef);
 
-                currentWorld = null;
-                currentWorldSceneRef = SceneRef.None;
+                return true;
+            }
+            finally
+            {
+                isChanging = false;
+            }
+        }
 
-                // 2. World 사이 작업 (Runner 전환 등). 끝나면 Runner가 바뀌었을 수 있으니 다시 읽는다.
-                if (onWorldExited != null)
-                {
-                    await onWorldExited(ct);
+        // 2. 화면이 가려진 상태에서 target World로 들어간다. ExitWorldAsync 다음에만 부를 수 있다.
+        //    World는 지금 실행 중인 Runner(Global.Runner)로 로드된다.
+        public async UniTask<bool> EnterWorldAsync(WorldEntry target, CancellationToken ct, ENetworkEntry netEntry)
+        {
+            NetworkRunner runner;
 
-                    runner = Global.Runner;
-                    if (runner == null)
-                    {
-                        Debug.LogError("[LoadingManager] World 사이 작업 뒤 실행 중인 NetworkRunner가 없습니다.", this);
-                        return false;
-                    }
-                }
+            if (isChanging || IsWorldExited == false)
+            {
+                Debug.LogError($"[LoadingManager] EnterWorldAsync는 ExitWorldAsync 다음에만 부를 수 있습니다. 요청 무시: {target.worldType}", this);
+                return false;
+            }
 
+            runner = Global.Runner;
+            if (runner == null)
+            {
+                Debug.LogError("[LoadingManager] 실행 중인 NetworkRunner가 없습니다.", this);
+                return false;
+            }
+
+            // 들어가기는 한 번만 시도한다. 도중에 실패하면 다시 ExitWorldAsync부터 시작해 남은 것을 정리한다.
+            IsWorldExited = false;
+
+            isChanging = true;
+            try
+            {
                 // 3. 목표 World의 맵 씬 로드
                 SceneRef sceneRef = await Global.Get<NetworkManager>().GetSceneRefAsync(target.worldSceneAddress);
                 if (sceneRef == SceneRef.None)
@@ -104,6 +145,9 @@ namespace ProjectTPS.Loading
 
                 // 7. 페이드 인과 World의 페이드 인 작업(주로 연출)을 함께 시작하고, 둘 다 끝나면 반환한다.
                 await UniTask.WhenAll(FadeInAsync(ct), world.OnFadeInAsync(ct));
+
+                // 8. 진입 완료 알림 (입력 켜기 등)
+                world.OnEntered();
                 return true;
             }
             finally

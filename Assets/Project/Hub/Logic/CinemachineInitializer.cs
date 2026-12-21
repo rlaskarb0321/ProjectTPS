@@ -4,6 +4,7 @@ using Cysharp.Threading.Tasks;
 using ProjectTPS.Character;
 using ProjectTPS.Character.CameraRig;
 using ProjectTPS.Core;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Playables;
@@ -70,9 +71,17 @@ namespace ProjectTPS.Hub
             return await AssignEntryTimelineAsync(catalog, netEntry);
         }
 
-        public override UniTask OnFadeInAsync(CancellationToken ct)
+        public override async UniTask OnFadeInAsync(CancellationToken ct)
         {
-            return base.OnFadeInAsync(ct);
+            // 이번 진입에 연출이 없으면 바로 끝
+            if (entryDirector == null || entryDirector.playableAsset == null)
+                return;
+
+            entryDirector.Play();
+
+            await UniTask.WaitUntil(
+                () => entryDirector == null || entryDirector.state != PlayState.Playing,
+                cancellationToken: ct);
         }
 
         public override UniTask ExitAsync(CancellationToken ct)
@@ -171,6 +180,26 @@ namespace ProjectTPS.Hub
             }
 
             entryDirector.playableAsset = timeline;
+            return BindEntryTimelineTracks(timeline);
+        }
+
+        private bool BindEntryTimelineTracks(TimelineAsset timeline)
+        {
+            CinemachineBrain brain;
+
+            if (Global.TryGet(out MainCamera mainCamera) == false
+                || mainCamera.TryGetComponent(out brain) == false)
+            {
+                Debug.LogError("[CinemachineInitializer] Main Camera 또는 그 CinemachineBrain을 찾지 못했습니다.", this);
+                return false;
+            }
+
+            foreach (TrackAsset track in timeline.GetOutputTracks())
+            {
+                if (track is CinemachineTrack)
+                    entryDirector.SetGenericBinding(track, brain);
+            }
+
             return true;
         }
 
@@ -180,6 +209,14 @@ namespace ProjectTPS.Hub
             if (entryDirector != null)
             {
                 entryDirector.Stop();
+
+                // 이 Timeline의 트랙에 걸어 둔 연결도 함께 지운다.
+                if (entryDirector.playableAsset is TimelineAsset timeline)
+                {
+                    foreach (TrackAsset track in timeline.GetOutputTracks())
+                        entryDirector.ClearGenericBinding(track);
+                }
+
                 entryDirector.playableAsset = null;
             }
 

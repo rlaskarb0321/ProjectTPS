@@ -181,6 +181,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Character.PlayerCharacter
   camTarget: {fileID: 6098203676047894717}
+  stat: {fileID: 11400000, guid: 09d341552db7f614fb46bbd87b3bf344, type: 2}
 --- !u!114 &-506598332075702657
 MonoBehaviour:
   m_ObjectHideFlags: 0

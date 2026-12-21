@@ -8,12 +8,10 @@ namespace ProjectTPS.Character
     {
         [SerializeField] private Transform camTarget;
 
-        public PlayerCharacterStat Stat { get; private set; }
-        public Transform CamTarget => camTarget;
+        [Tooltip("이 캐릭터의 기본 스탯. 프리팹과 함께 로드되므로 Spawned 시점에 모든 머신에서 바로 쓸 수 있다.")]
+        [SerializeField] private PlayerCharacterStat stat;
 
-        public void SetStat(PlayerCharacterStat stat)
-        {
-            Stat = stat;
-        }
+        public PlayerCharacterStat Stat => stat;
+        public Transform CamTarget => camTarget;
     }
 }

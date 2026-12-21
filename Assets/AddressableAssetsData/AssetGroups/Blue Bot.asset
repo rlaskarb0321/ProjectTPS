@@ -15,11 +15,6 @@ MonoBehaviour:
   m_GroupName: Blue Bot
   m_GUID: 1821b9ffba1435941ac8e3a402dd41ca
   m_SerializeEntries:
-  - m_GUID: 09d341552db7f614fb46bbd87b3bf344
-    m_Address: Assets/Project/Player Character/Scriptable Object/Blue Bot Stat.asset
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7752ed1867261f548a4fb17bf15285e8
     m_Address: Assets/Project/Player Character/Prefab/Blue Bot.prefab
     m_ReadOnly: 0

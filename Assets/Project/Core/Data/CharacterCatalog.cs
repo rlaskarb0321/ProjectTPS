@@ -31,7 +31,6 @@ namespace ProjectTPS.Core
     {
         public ECharacterType characterType;        // 캐릭터 코드
         public string prefabAddress;                // 캐릭터 프리팹의 Addressable 주소
-        public string statAddress;                  // 캐릭터의 스탯 Addressable 주소
         public string camRigAddress;                // 캐릭터의 상황별 Camera 위치 Addressable 주소
     }
 

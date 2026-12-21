@@ -17,6 +17,10 @@ namespace ProjectTPS.Hub
             return UniTask.CompletedTask;
         }
 
+        public virtual void OnEntered()
+        {
+        }
+
         public virtual UniTask ExitAsync(CancellationToken ct)
         {
             return UniTask.CompletedTask;

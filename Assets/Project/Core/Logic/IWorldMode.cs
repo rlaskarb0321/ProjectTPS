@@ -12,6 +12,9 @@ namespace ProjectTPS.Core
 
         // InitializeAsync가 성공한 뒤, 페이드 인과 동시에 호출된다. (2단계: 화면이 밝아지며 시작할 일)
         UniTask OnFadeInAsync(CancellationToken ct);
+
+        // 페이드 인과 OnFadeInAsync가 모두 끝나고, EnterWorldAsync가 true를 반환하기 직전에 호출된다. (3단계: 진입 완료)
+        void OnEntered();
         
         UniTask LoadWorldCatalogAsync(string worldCatalogAddress, CancellationToken ct);
 

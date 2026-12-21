@@ -85,6 +85,15 @@ namespace ProjectTPS.Hub
             return UniTask.WhenAll(tasks);
         }
 
+        public void OnEntered()
+        {
+            foreach (HubWorldInitializerBase initializer in initializers)
+            {
+                if (initializer != null)
+                    initializer.OnEntered();
+            }
+        }
+
         public async UniTask ExitAsync(CancellationToken ct)
         {
             for (int i = initializers.Length - 1; i >= 0; i--)

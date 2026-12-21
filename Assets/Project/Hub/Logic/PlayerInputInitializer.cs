@@ -30,14 +30,17 @@ namespace ProjectTPS.Hub
                 return UniTask.FromResult(false);
             }
 
-            // 1. Fusion이 OnInput을 부르도록 등록
             runner.AddCallbacks(callbacks);
             registeredRunner = runner;
             registeredCallbacks = callbacks;
-
-            // 2. 키 읽기 시작 (Collector의 OnEnable이 불린다)
-            collector.enabled = true;
             return UniTask.FromResult(true);
+        }
+
+        // Hub 진입(연출 포함)이 끝나면 키 읽기를 시작한다. (Collector의 OnEnable이 불린다)
+        public override void OnEntered()
+        {
+            if (TryGetComponent(out PlayerInputCollector collector))
+                collector.enabled = true;
         }
 
         public override UniTask ExitAsync(CancellationToken ct)
