@@ -17,7 +17,7 @@ namespace ProjectTPS.Hub
         private AsyncOperationHandle<PlayerCharacterStat> statHandle;
         private PlayerCharacter spawnedCharacter;
 
-        public override async UniTask<bool> InitializeAsync(HubWorldCatalog catalog, WorldContext context, CancellationToken ct)
+        public override async UniTask<bool> InitializeAsync(HubWorldCatalog catalog, WorldContext context, ENetworkEntry netEntry, CancellationToken ct)
         {
             NetworkRunner runner = Global.Runner;
             if (runner == null || runner.IsServer == false)
@@ -27,7 +27,7 @@ namespace ProjectTPS.Hub
             }
 
             // 1. 진입 데이터 (위치, 회전, 크기)
-            if (catalog.TryGetHubEntryData(EHubEntry.Boot, out HubEntryData worldData) == false)
+            if (catalog.TryGetHubEntryData(netEntry, out HubEntryData entryData) == false)
             {
                 Debug.LogError("[PlayerInitializer] Hub World Catalog에 Boot 진입 데이터가 없습니다.", this);
                 return false;
@@ -51,26 +51,22 @@ namespace ProjectTPS.Hub
             if (prefab.TryGetComponent(out NetworkObject _) == false || prefab.TryGetComponent(out PlayerCharacter _) == false)
             {
                 Debug.LogError($"[PlayerInitializer] {prefab.name} 프리팹의 루트에 NetworkObject와 PlayerCharacter가 필요합니다.", this);
-                ReleasePrefab();
                 return false;
             }
 
             // 4. 스탯 로드 (Despawn할 때까지 유지)
             PlayerCharacterStat stat = await LoadStatAsync(character.statAddress);
             if (stat == null)
-            {
-                ReleasePrefab();
                 return false;
-            }
 
             ct.ThrowIfCancellationRequested();
 
             // 5. Spawn (Spawned 전에 스탯을 넣어 둔다)
-            Vector3 scale = worldData.characterScale;
+            Vector3 scale = entryData.characterScale;
             NetworkObject spawned = runner.Spawn(
                 prefab,
-                worldData.characterPosition,
-                Quaternion.Euler(worldData.characterRotation),
+                entryData.characterPosition,
+                Quaternion.Euler(entryData.characterRotation),
                 runner.LocalPlayer,
                 onBeforeSpawned: (_, obj) =>
                 {
@@ -83,8 +79,6 @@ namespace ProjectTPS.Hub
             if (spawned == null)
             {
                 Debug.LogError($"[PlayerInitializer] {characterType} Spawn 실패", this);
-                ReleaseStat();
-                ReleasePrefab();
                 return false;
             }
 

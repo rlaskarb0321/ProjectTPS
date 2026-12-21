@@ -11,7 +11,7 @@ namespace ProjectTPS.Hub
         [SerializeField] private HubEntryData[] hubEntryDatas;
 
         // Hub로 들어온 경위에 맞는 쓸 데이터를 찾는다. 없으면 false.
-        public bool TryGetHubEntryData(EHubEntry hubEntry, out HubEntryData data)
+        public bool TryGetHubEntryData(ENetworkEntry hubEntry, out HubEntryData data)
         {
             foreach (HubEntryData entryData in hubEntryDatas)
             {
@@ -28,19 +28,10 @@ namespace ProjectTPS.Hub
     }
 
     [System.Serializable]
-    public enum EHubEntry
-    {
-        Boot,
-        HostSession,
-        JoinSession,
-        LeaveSession
-    }
-
-    [System.Serializable]
     public struct HubEntryData
     {
         [Header("허브에 오게된 경우")]
-        public EHubEntry hubEntry;
+        public ENetworkEntry hubEntry;
 
         [Header("캐릭터 Transform")]
         public bool shouldChangePos;

@@ -12,7 +12,7 @@ namespace ProjectTPS.Hub
         private NetworkRunner registeredRunner;
         private HubNetworkCallbacks registeredCallbacks;
 
-        public override UniTask<bool> InitializeAsync(HubWorldCatalog catalog, WorldContext context, CancellationToken ct)
+        public override UniTask<bool> InitializeAsync(HubWorldCatalog catalog, WorldContext context, ENetworkEntry netEntry, CancellationToken ct)
         {
             HubNetworkCallbacks callbacks = GetComponent<HubNetworkCallbacks>();
             PlayerInputCollector collector = GetComponent<PlayerInputCollector>();

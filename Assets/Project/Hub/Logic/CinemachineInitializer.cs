@@ -6,6 +6,9 @@ using ProjectTPS.Character.CameraRig;
 using ProjectTPS.Core;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Playables;
+using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.Timeline;
 
 namespace ProjectTPS.Hub
 {
@@ -14,8 +17,10 @@ namespace ProjectTPS.Hub
     {
         private PlayerCameraRigManager cameraRig;
         private PlayerStateMachine subscribedStateMachine;
+        private PlayableDirector entryDirector;
+        private AsyncOperationHandle<TimelineAsset> entryTimelineHandle;
 
-        public override async UniTask<bool> InitializeAsync(HubWorldCatalog catalog, WorldContext context, CancellationToken ct)
+        public override async UniTask<bool> InitializeAsync(HubWorldCatalog catalog, WorldContext context, ENetworkEntry netEntry, CancellationToken ct)
         {
             // 1. 대표 캐릭터 → Camera Rig 주소
             ECharacterType characterType = Global.PlayerData.representativeCharacter;
@@ -36,14 +41,12 @@ namespace ProjectTPS.Hub
             if (context.TryGet(out PlayerCharacter playerCharacter) == false)
             {
                 Debug.LogError("[CinemachineInitializer] WorldContext에 PlayerCharacter가 없습니다. Initializers 순서를 확인하세요.", this);
-                ReleaseCameraRig();
                 return false;
             }
 
             if (playerCharacter.CamTarget == null)
             {
                 Debug.LogError($"[CinemachineInitializer] {playerCharacter.name}의 CamTarget이 지정되지 않았습니다.", playerCharacter);
-                ReleaseCameraRig();
                 return false;
             }
 
@@ -54,7 +57,6 @@ namespace ProjectTPS.Hub
             if (playerCharacter.TryGetComponent(out PlayerStateMachine stateMachine) == false)
             {
                 Debug.LogError($"[CinemachineInitializer] {playerCharacter.name}에 PlayerStateMachine이 없습니다.", playerCharacter);
-                ReleaseCameraRig();
                 return false;
             }
 
@@ -64,8 +66,13 @@ namespace ProjectTPS.Hub
             stateMachine.OnStateChanged += HandleStateChanged;
             subscribedStateMachine = stateMachine;
 
-            // TODO: 진입 Timeline 바인딩
-            return true;
+            // 6. 진입 Timeline 할당
+            return await AssignEntryTimelineAsync(catalog, netEntry);
+        }
+
+        public override UniTask OnFadeInAsync(CancellationToken ct)
+        {
+            return base.OnFadeInAsync(ct);
         }
 
         public override UniTask ExitAsync(CancellationToken ct)
@@ -76,6 +83,7 @@ namespace ProjectTPS.Hub
             if (cameraRig != null)
                 cameraRig.SetTrackingTarget(null);
 
+            ReleaseEntryTimeline();
             ReleaseCameraRig();
             return UniTask.CompletedTask;
         }
@@ -130,6 +138,57 @@ namespace ProjectTPS.Hub
             return rig;
         }
 
+        // 진입 경위에 맞는 Timeline을 Addressables로 로드해 PlayableDirector에 넣는다.
+        // 연출이 없는 진입은 Catalog에서 주소를 비워 두면 된다.
+        private async UniTask<bool> AssignEntryTimelineAsync(HubWorldCatalog catalog, ENetworkEntry netEntry)
+        {
+            HubEntryData entryData;
+            TimelineAsset timeline;
+
+            if (catalog.TryGetHubEntryData(netEntry, out entryData) == false)
+            {
+                Debug.LogError($"[CinemachineInitializer] Hub World Catalog에 {netEntry} 진입 데이터가 없습니다.", this);
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(entryData.timelineAddress))
+                return true;
+
+            if (TryGetComponent(out entryDirector) == false)
+            {
+                Debug.LogError("[CinemachineInitializer] 같은 GameObject에 PlayableDirector가 없습니다.", this);
+                return false;
+            }
+
+            entryTimelineHandle = Addressables.LoadAssetAsync<TimelineAsset>(entryData.timelineAddress);
+            timeline = await entryTimelineHandle.Task;
+
+            if (entryTimelineHandle.Status != AsyncOperationStatus.Succeeded || timeline == null)
+            {
+                Debug.LogError($"[CinemachineInitializer] 진입 Timeline 로드 실패: {entryData.timelineAddress} (Addressable 등록과 주소 확인)", this);
+                ReleaseEntryTimeline();
+                return false;
+            }
+
+            entryDirector.playableAsset = timeline;
+            return true;
+        }
+
+        private void ReleaseEntryTimeline()
+        {
+            // Director가 에셋을 들고 있는 채로 해제하지 않도록 먼저 비운다.
+            if (entryDirector != null)
+            {
+                entryDirector.Stop();
+                entryDirector.playableAsset = null;
+            }
+
+            if (entryTimelineHandle.IsValid())
+                Addressables.Release(entryTimelineHandle);
+
+            entryTimelineHandle = default;
+        }
+
         private void ReleaseCameraRig()
         {
             if (cameraRig != null)
@@ -142,6 +201,7 @@ namespace ProjectTPS.Hub
         private void OnDestroy()
         {
             UnsubscribeStateChanged();
+            ReleaseEntryTimeline();
             ReleaseCameraRig();
         }
     }

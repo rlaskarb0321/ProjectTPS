@@ -16,7 +16,7 @@ namespace ProjectTPS.Bootstrap
                 return UniTask.FromResult(false);
             }
 
-            return Global.Get<LoadingManager>().ChangeWorldAsync(hub, ct);
+            return Global.Get<LoadingManager>().ChangeWorldAsync(hub, ct, ENetworkEntry.Boot);
         }
     }
 }
