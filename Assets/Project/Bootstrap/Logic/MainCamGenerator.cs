@@ -14,7 +14,7 @@ namespace ProjectTPS.Bootstrap
         
         public override UniTask<bool> InitializePostBootAsync(CancellationToken ct)
         {
-            mainCam.enabled = true;
+            mainCam.gameObject.SetActive(true);
             return UniTask.FromResult(true);
         }
 
