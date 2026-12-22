@@ -22,6 +22,12 @@ namespace ProjectTPS.Loading
             remove => worldLoadedHandlers.Remove(value);
         }
         
+        public override void OnSceneLoadDone(NetworkRunner runner)
+        {
+            // OnWorldLoaded 사용
+            RunWorldLoadedAsync().Forget();
+        }
+        
         public void RequestSceneTransition(SceneTransitionData request)
         {
             NetworkRunner runner = AppRegistry.Runner;
@@ -58,20 +64,10 @@ namespace ProjectTPS.Loading
             runner.LoadScene(sceneRef, LoadSceneMode.Additive, setActiveOnLoad: true);
         }
 
-        public override void OnSceneLoadDone(NetworkRunner runner)
-        {
-            // OnWorldLoaded 사용
-            RunWorldLoadedAsync().Forget();
-        }
-
         private async UniTaskVoid RunWorldLoadedAsync()
         {
-            UniTask[] worldInitTasks;
-
-            if (worldLoadedHandlers.Count == 0)
-                return;
-
-            worldInitTasks = new UniTask[worldLoadedHandlers.Count];
+            UniTask[] worldInitTasks = new UniTask[worldLoadedHandlers.Count];
+            
             for (int i = 0; i < worldLoadedHandlers.Count; i++)
                 worldInitTasks[i] = worldLoadedHandlers[i].Invoke();
 
