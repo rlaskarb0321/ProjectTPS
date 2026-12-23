@@ -3,23 +3,17 @@ using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Fusion;
-using ProjectTPS.Bootstrap;
 using ProjectTPS.Registry;
 using UnityEngine;
 
 namespace ProjectTPS.Network
 {
-    public class NetworkRunnerManager : BootstrapParticipantBase, IAppInstance
+    public class NetworkRunnerManager : MonoBehaviour, IAppInstance
     {
         public NetworkRunner Runner { get; private set; }
 
         // Runner가 재시작되어도 매번 새 Runner에 다시 붙는 콜백들.
         private readonly List<INetworkRunnerCallbacks> persistentCallbacks = new();
-
-        public override UniTask<bool> InitializeAsync(CancellationToken ct)
-        {
-            return StartRunnerAsync(new StartGameArgs { GameMode = GameMode.Single }, ct);
-        }
 
 #region NetworkRunner Logic
         // 실행 중인 Runner가 있으면 끄고, args로 새 Runner를 시작한다.
@@ -62,7 +56,7 @@ namespace ProjectTPS.Network
             return true;
         }
 
-        private async UniTask ShutdownRunnerAsync()
+        public async UniTask ShutdownRunnerAsync()
         {
             NetworkRunner runner = Runner;
 

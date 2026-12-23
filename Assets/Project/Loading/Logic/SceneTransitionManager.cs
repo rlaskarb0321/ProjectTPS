@@ -6,6 +6,9 @@ using ProjectTPS.Network;
 using ProjectTPS.Registry;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+using UnityEngine.InputSystem;
+#endif
 
 namespace ProjectTPS.Loading
 {
@@ -15,6 +18,9 @@ namespace ProjectTPS.Loading
         
         private readonly List<Func<UniTask>> worldLoadedHandlers = new();
         private bool isTransitioning;
+        private SceneTransitionData transitionData;
+
+        public SceneTransitionData TransitionData => transitionData;
 
         public event Func<UniTask> OnWorldLoaded
         {
@@ -28,7 +34,32 @@ namespace ProjectTPS.Loading
             RunWorldLoadedAsync().Forget();
         }
         
-        public void RequestSceneTransition(SceneTransitionData request)
+        // Runner를 새로 시작하는 전환 (Boot -> Single, Single <-> Host/Client)
+        public async UniTask SwitchSessionAsync(SceneTransitionData request, StartGameArgs args)
+        {
+            NetworkRunnerManager runnerManager = AppRegistry.NetworkRunnerManager;
+            bool isStarted;
+
+            if (isTransitioning)
+                return;
+
+            isTransitioning = true;
+            transitionData = request;
+
+            await loadingCanvasManager.FadeInAsync(destroyCancellationToken);
+            await runnerManager.ShutdownRunnerAsync();
+
+            if (request.previousScene != ESceneType.None)
+                await SceneManager.UnloadSceneAsync(SceneManager.GetActiveScene());
+
+            isStarted = await runnerManager.StartRunnerAsync(args, destroyCancellationToken);
+            if (isStarted == false)
+                return;
+
+            RequestSceneTransition(request);
+        }
+
+        private void RequestSceneTransition(SceneTransitionData request)
         {
             NetworkRunner runner = AppRegistry.Runner;
             
@@ -61,7 +92,7 @@ namespace ProjectTPS.Loading
         private async UniTaskVoid LoadSceneAsync(NetworkRunner runner, SceneRef sceneRef)
         {
             await loadingCanvasManager.FadeInAsync(destroyCancellationToken);
-            runner.LoadScene(sceneRef, LoadSceneMode.Additive, setActiveOnLoad: true);
+            await runner.LoadScene(sceneRef, LoadSceneMode.Additive, setActiveOnLoad: true);
         }
 
         private async UniTaskVoid RunWorldLoadedAsync()
@@ -75,7 +106,49 @@ namespace ProjectTPS.Loading
             
             await UniTask.WhenAll(worldInitTasks);
             await loadingCanvasManager.FadeOutAsync(destroyCancellationToken);
+            isTransitioning = false;
         }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        #region 테스트: . 키로 Single <-> 세션(Host 또는 Client) 전환
+        private void Update()
+        {
+            if (Keyboard.current == null || Keyboard.current.periodKey.wasPressedThisFrame == false)
+                return;
+
+            SwitchTestSession();
+        }
+
+        private void SwitchTestSession()
+        {
+            NetworkRunner runner = AppRegistry.Runner;
+            SceneTransitionData request;
+            StartGameArgs args;
+
+            // 전환 중에는 Runner가 비어 있다.
+            if (runner == null)
+                return;
+
+            if (runner.GameMode == GameMode.Single)
+            {
+                // request = new SceneTransitionData(ESessionEntryTicket.HostSession, ESceneType.Hub, ESceneType.Hub);
+                request = new SceneTransitionData(ESceneType.Hub, ESceneType.Hub);
+                args = new StartGameArgs
+                {
+                    GameMode = GameMode.AutoHostOrClient,
+                    SessionName = $"Session Test - {GameMode.AutoHostOrClient}"
+                };
+            }
+            else
+            {
+                request = new SceneTransitionData(ESceneType.Hub, ESceneType.Hub);
+                args = new StartGameArgs { GameMode = GameMode.Single };
+            }
+
+            SwitchSessionAsync(request, args).Forget();
+        }
+        #endregion
+#endif
 
         private void Awake()
         {

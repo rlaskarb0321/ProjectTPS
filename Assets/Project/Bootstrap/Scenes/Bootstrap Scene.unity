@@ -583,7 +583,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectTPS.Bootstrap.BootstrapManager
   participants:
   - {fileID: 413783732}
-  - {fileID: 1028794455}
   - {fileID: 1807372524}
   postBootstraps:
   - {fileID: 511536836}
