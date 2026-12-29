@@ -51,6 +51,12 @@ void ATPSCharacter::NotifyControllerChanged()
 		return;
 	}
 	
+	if (InputMappingContext == nullptr)
+	{
+		UE_LOG(LogTemp, Error, TEXT("[%s] InputMappingContext is not set."), *GetName());
+		return;
+	}
+	
 	UEnhancedInputLocalPlayerSubsystem* LocalPlayerSubsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>
 		(PlayerController->GetLocalPlayer());
 	if (LocalPlayerSubsystem != nullptr)
